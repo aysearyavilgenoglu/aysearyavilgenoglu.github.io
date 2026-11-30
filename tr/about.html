@@ -13,7 +13,9 @@ img{max-width:100%}a{color:inherit}button{font:inherit}:focus-visible{outline:2p
 [style*="font-size: clamp(64px"]{font-size:clamp(40px,12vw,64px)!important}
 [style*="position: absolute; left: 22%"]{max-width:78%;white-space:normal!important}
 h1,h2{overflow-wrap:break-word}
-[style*="font-size: 170px"]{font-size:clamp(90px,34vw,170px)!important}}
+[style*="font-size: 170px"]{font-size:clamp(90px,34vw,170px)!important}
+[style*="repeat(6, 1fr)"]{grid-template-columns:repeat(3,1fr)!important;gap:14px!important}
+[style*="repeat(12, minmax"],[style*="repeat(8, minmax"]{display:flex!important;flex-direction:column;align-items:stretch!important}}
 html,body{overflow-x:clip}</style>
 
 
@@ -48,24 +50,24 @@ a{color:#17181B}a:hover{color:#3552D0}
 </div>
 
 <section style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px); border-bottom: 1px solid #17181B; ">
-<div style="display: flex; flex-wrap: wrap; gap: 40px; padding: 56px 0 48px; align-items: flex-end">
-<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 24px; padding: 56px 0 48px; align-items: end">
+<div style="grid-column: 1 / span 8; display: flex; flex-direction: column; gap: 24px">
 <div style="position: relative; display: inline-block; padding-bottom: 0.25em; font-size: clamp(72px, 11vw, 176px)">
 <h1 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 62%; font-size: 1em; line-height: 0.84; letter-spacing: -0.005em; color: #3552D0">HAKKINDA</h1>
 <span style="position: absolute; left: 22%; bottom: 0; font-family: Fraunces, serif; font-style: italic; font-weight: 500; font-size: 0.36em; white-space: nowrap; color: #17181B">Arya Vilgenoğlu</span>
 </div>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3552D0; font-family: Archivo, sans-serif; font-weight: 700; letter-spacing: 0.14em">Mekânsal Deneyim Tasarımcısı · Mimar</p>
 </div>
-<div style="flex: 0 1 300px; display: flex; justify-content: center; position: relative">
-<img src="../assets/aav/c0a4a9b2edfa.png" alt="Arya, megafonlu kolaj portre" style="height: 420px">
+<div style="grid-column: 9 / span 4; display: flex; justify-content: center; position: relative">
+<img src="../assets/aav/d7edf68d36ed.png" alt="Arya, megafonlu kolaj portre" style="height: 420px; display: block">
 <svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; right: 10px; top: 20px"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#3552D0"></path></svg>
 </div>
 </div>
 </section>
 <section style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px); border-bottom: 1px solid #17181B; ">
-<div style="display: flex; flex-wrap: wrap; gap: 40px; padding: 48px 0">
-<div style="flex: 1 1 360px"><p style="margin: 0; font-size: 34px; line-height: 1.55; color: #17181B; font-family: Fraunces, serif; font-style: italic; line-height: 1.2">"Mekânın arkasındaki gizli hikâyeler."</p></div>
-<div style="flex: 2 1 560px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 24px; padding: 48px 0">
+<div style="grid-column: 1 / span 4"><p style="margin: 0; font-size: 34px; line-height: 1.55; color: #17181B; font-family: Fraunces, serif; font-style: italic; line-height: 1.2">"Mekânın arkasındaki gizli hikâyeler."</p></div>
+<div style="grid-column: 5 / span 8; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 20px; line-height: 1.55; color: #17181B; ">Mimarlık temelinden gelen, Simon Fraser Üniversitesi'nde Etkileşimli Sanatlar ve Teknoloji (SIAT) yüksek lisans öğrencisi olarak fiziksel mekân, insan duygusu ve genişletilmiş gerçekliğin (AR/VR/MR) kesiştiği yeri araştırıyorum. Ekran temelli etkileşimin ötesine geçerek, mekân kuramını ve hesaplamalı tasarımı sürükleyici, duygulara yanıt veren ve üretken ortamlar kurmak için kullanıyorum.</p>
 <p style="margin: 0; font-size: 20px; line-height: 1.55; color: #17181B; ">İşlerim mekânsal hikâye anlatıcılığını mekânsal bilişimle birleştiriyor: yapısal olarak sağlam, duygusal olarak karşılık bulan ve insanı merkeze alan dolayımlı gerçeklikler kuruyor.</p>
 <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #5E5D59; ">[Instagram projesi üzerine bir paragraf: seriler ne anlatıyor, kimler izliyor.]</p>
@@ -73,40 +75,40 @@ a{color:#17181B}a:hover{color:#3552D0}
 </div>
 </section>
 <section style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px); border-bottom: 1px solid #17181B; ">
-<div style="display: flex; flex-wrap: wrap; gap: 40px; padding: 40px 0 48px">
-<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.2em; color: #17181B; ">EĞİTİM</span>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 24px; padding: 40px 0 48px">
+<div style="grid-column: 1 / span 4; display: flex; flex-direction: column; gap: 14px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.2em; color: #17181B; ">EĞİTİM</span>
 <div style="padding: 16px 0; border-top: 1px solid #17181B"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 22px">Yüksek Lisans, Simon Fraser Üniversitesi</span><br><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">2026 — DEVAM · ETKİLEŞİMLİ SANATLAR VE TEKNOLOJİ</span></div>
 <div style="padding: 16px 0; border-top: 1px solid #17181B; border-bottom: 1px solid #17181B"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 22px">Lisans, İzmir Yüksek Teknoloji Enstitüsü</span><br><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">2018 — 2024 · MİMARLIK</span></div>
 </div>
-<div style="flex: 2 1 560px; display: flex; flex-direction: column; gap: 14px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.2em; color: #17181B; ">DENEYİM</span><div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 20px 0; border-top: 1px solid #17181B">
-<span style="flex: 0 0 220px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">EYL 2026 — DEVAM</span></span>
-<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 22px">Asistan · Simon Fraser Üniversitesi</span><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5E5D59; ">IAT 106: Spatial Thinking and Communicating dersinin asistanı.</p></div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 20px 0; border-top: 1px solid #17181B">
-<span style="flex: 0 0 220px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">ŞUB — MAY 2026</span></span>
-<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 22px">Araştırma Asistanı · Simon Fraser Üniversitesi</span><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5E5D59; ">Binaya Entegre Tarım Sistemleri (BIA).</p></div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 20px 0; border-top: 1px solid #17181B">
-<span style="flex: 0 0 220px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">ŞUB — MAY 2026</span></span>
-<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 22px">Teknisyen · Simon Fraser Üniversitesi</span><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5E5D59; ">Lazer kesim ve 3B yazıcı dahil dijital üretim ekipmanlarının kullanımı ve bakımı.</p></div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 20px 0; border-top: 1px solid #17181B">
-<span style="flex: 0 0 220px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">EYL 2024 — TEM 2025</span></span>
-<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 22px">Zechner &amp; Zechner ZT GmbH, Viyana</span><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5E5D59; ">Uzun dönem Erasmus stajı: mimari, iç mekân ve kentsel tasarım projeleri ile yarışma çalışmaları.</p></div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 20px 0; border-top: 1px solid #17181B">
-<span style="flex: 0 0 220px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">ŞUB — MAR 2023</span></span>
-<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 22px">Viven Life, İzmir</span><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5E5D59; ">14 katlı bir projede şantiye stajı: günlük denetimler, kalite kontrolleri ve saha koordinasyonu.</p></div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 20px 0; border-top: 1px solid #17181B">
-<span style="flex: 0 0 220px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">KAS 2022 — OCA 2023</span></span>
-<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 22px">Hellenic Foundation for European &amp; Foreign Policy — Homeacross</span><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5E5D59; ">Araştırma katkısı, ERC Horizon 2020: Büyük İzmir Yangını'nda kaybolan mirası yeniden kuran, tarihi Urla'nın ayrıntılı fiziksel maketi.</p></div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 20px 0; border-top: 1px solid #17181B">
-<span style="flex: 0 0 220px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">EYL — EKİ 2021</span></span>
-<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 22px">Ozean Horizont, Neu-Isenburg</span><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5E5D59; ">Mimarlık yaz stajı: proje koordinasyonu, belediye başvuru çizimleri ve tadilatlar için rölöve.</p></div>
+<div style="grid-column: 5 / span 8; display: flex; flex-direction: column; gap: 14px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.2em; color: #17181B; ">DENEYİM</span><div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 32px; row-gap: 6px; padding: 20px 0; border-top: 1px solid #17181B">
+<span style="grid-column: 1 / span 2"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">EYL 2026 — DEVAM</span></span>
+<div style="grid-column: 3 / span 6; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 22px">Asistan · Simon Fraser Üniversitesi</span><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5E5D59; ">IAT 106: Spatial Thinking and Communicating dersinin asistanı.</p></div>
+</div><div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 32px; row-gap: 6px; padding: 20px 0; border-top: 1px solid #17181B">
+<span style="grid-column: 1 / span 2"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">ŞUB — MAY 2026</span></span>
+<div style="grid-column: 3 / span 6; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 22px">Araştırma Asistanı · Simon Fraser Üniversitesi</span><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5E5D59; ">Binaya Entegre Tarım Sistemleri (BIA).</p></div>
+</div><div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 32px; row-gap: 6px; padding: 20px 0; border-top: 1px solid #17181B">
+<span style="grid-column: 1 / span 2"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">ŞUB — MAY 2026</span></span>
+<div style="grid-column: 3 / span 6; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 22px">Teknisyen · Simon Fraser Üniversitesi</span><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5E5D59; ">Lazer kesim ve 3B yazıcı dahil dijital üretim ekipmanlarının kullanımı ve bakımı.</p></div>
+</div><div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 32px; row-gap: 6px; padding: 20px 0; border-top: 1px solid #17181B">
+<span style="grid-column: 1 / span 2"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">EYL 2024 — TEM 2025</span></span>
+<div style="grid-column: 3 / span 6; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 22px">Zechner &amp; Zechner ZT GmbH, Viyana</span><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5E5D59; ">Uzun dönem Erasmus stajı: mimari, iç mekân ve kentsel tasarım projeleri ile yarışma çalışmaları.</p></div>
+</div><div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 32px; row-gap: 6px; padding: 20px 0; border-top: 1px solid #17181B">
+<span style="grid-column: 1 / span 2"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">ŞUB — MAR 2023</span></span>
+<div style="grid-column: 3 / span 6; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 22px">Viven Life, İzmir</span><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5E5D59; ">14 katlı bir projede şantiye stajı: günlük denetimler, kalite kontrolleri ve saha koordinasyonu.</p></div>
+</div><div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 32px; row-gap: 6px; padding: 20px 0; border-top: 1px solid #17181B">
+<span style="grid-column: 1 / span 2"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">KAS 2022 — OCA 2023</span></span>
+<div style="grid-column: 3 / span 6; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 22px">Hellenic Foundation for European &amp; Foreign Policy — Homeacross</span><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5E5D59; ">Araştırma katkısı, ERC Horizon 2020: Büyük İzmir Yangını'nda kaybolan mirası yeniden kuran, tarihi Urla'nın ayrıntılı fiziksel maketi.</p></div>
+</div><div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 32px; row-gap: 6px; padding: 20px 0; border-top: 1px solid #17181B">
+<span style="grid-column: 1 / span 2"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">EYL — EKİ 2021</span></span>
+<div style="grid-column: 3 / span 6; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 22px">Ozean Horizont, Neu-Isenburg</span><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5E5D59; ">Mimarlık yaz stajı: proje koordinasyonu, belediye başvuru çizimleri ve tadilatlar için rölöve.</p></div>
 </div></div>
 </div>
 </section>
 <section style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px);  ">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding: 48px 0">
-<div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 14px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.2em; color: #17181B; ">YAZI</span><a href="https://manifold.press/kagittaki-mimarlik" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 16px 0; border-top: 1px solid #17181B; border-bottom: 1px solid #17181B; text-decoration: none"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 22px">Kâğıttaki Mimarlık — Manifold'da aylık yazı</span><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #3552D0">29.10.2026 · DENEME</span></a></div>
-<h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 800; font-size: clamp(28px, 3vw, 40px); line-height: 1.05">Basın, konuşmalar, iş birlikleri</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="mailto:arya@junecommunity.com" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: #3552D0; color: #FFFFFF; font-family: Archivo, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-decoration: none">ARYA@JUNECOMMUNITY.COM</a><a href="#" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 2px solid #17181B; color: #17181B; font-family: Archivo, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-decoration: none">ÖZGEÇMİŞİ İNDİR →</a></div>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 24px; padding: 48px 0; align-items: center">
+<div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 14px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.2em; color: #17181B; ">YAZI</span><a href="https://manifold.press/kagittaki-mimarlik" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 16px 0; border-top: 1px solid #17181B; border-bottom: 1px solid #17181B; text-decoration: none"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 22px">Kâğıttaki Mimarlık — Manifold'da aylık yazı</span><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #3552D0">29.10.2026 · DENEME</span></a></div>
+<h2 style="grid-column: 1 / span 4; margin: 0; font-family: Fraunces, serif; font-weight: 800; font-size: clamp(28px, 3vw, 40px); line-height: 1.05">Basın, konuşmalar, iş birlikleri</h2>
+<div style="grid-column: 5 / span 8; display: flex; flex-wrap: wrap; gap: 12px"><a href="mailto:arya@junecommunity.com" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: #3552D0; color: #FFFFFF; font-family: Archivo, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-decoration: none">ARYA@JUNECOMMUNITY.COM</a><a href="#" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 2px solid #17181B; color: #17181B; font-family: Archivo, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-decoration: none">ÖZGEÇMİŞİ İNDİR →</a></div>
 </div>
 </section>
 
