@@ -79,7 +79,8 @@ class Ball {
 function createRandomBall() {
   const ballX = random(0, width);
   const ballY = random(0, height);
-  const ballColor = color(20, 130, 140 + random(-100, 100), 190);
+  const ballColor = color(random(["#3552D0", "#7FA0FF", "#C8DE58", "#F044FA", "#FFB23C"]));
+  ballColor.setAlpha(190);
   const ballRadius = 10;
 
   return new Ball(ballX, ballY, ballColor, ballRadius);

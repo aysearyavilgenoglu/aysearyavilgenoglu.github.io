@@ -2,7 +2,7 @@ const NUM_FRAMES = 8;
 const NUM_JUMP_FRAMES = 4;
 const NUM_ROWS = 8;
 const NUM_COLS = 8;
-const FLOOR_COLORS = ["#f7d9d0", "#dce9f2", "#e9e2f4", "#e1eddf", "#f5ebc9"];
+const FLOOR_COLORS = ["#3552D0", "#7FA0FF", "#C8DE58", "#F044FA", "#F6F3EC"];
 
 let frames = [];
 let frames2 = [];
@@ -42,7 +42,7 @@ async function setup() {
 }
 
 function draw() {
-  background("#f8f7f4");
+  background("#0F1012");
   const maxDist = dist(0, 0, width, height);
 
   for (let i = 0; i < NUM_COLS; i++) {

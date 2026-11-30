@@ -6,7 +6,7 @@ class Ball {
     this.originalColor = c;
     // this.color is the one that changes
     this.color = c;
-    this.highlightColor = "red";
+    this.highlightColor = "#FF5A3C";
     // ALSO this is a diameter, not radius.
     // This is our mistake... we should have looked at the documentation.
     this.r = r;
@@ -73,7 +73,8 @@ class Ball {
 function createRandomBall() {
   let ballX = random(0, width);
   let ballY = random(0, height);
-  let ballC = color(20, 130, 140 + random(-100, 100), 120);
+  let ballC = color(random(["#3552D0", "#7FA0FF", "#C8DE58", "#F044FA", "#FFB23C"]));
+  ballC.setAlpha(150);
   let ballR = 10;
   let ball = new Ball(ballX, ballY, ballC, ballR);
   return ball;

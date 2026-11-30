@@ -5,7 +5,7 @@ class Ball {
     this.y = y;
     this.originalColor = c;
     this.color = c;
-    this.highlightColor = "#ff5ca8";
+    this.highlightColor = "#FF5A3C";
     this.clicked = false;
     this.r = r;
     this.maxR = maxR;
@@ -98,7 +98,7 @@ class Ball {
 
 // Make a ball at a random position with a randomly selected bright color.
 function createRandomBall() {
-  const palette = ["#54e6ff", "#9d8aff", "#ff8acb", "#ffd166", "#7df7b5"];
+  const palette = ["#3552D0", "#7FA0FF", "#C8DE58", "#F044FA", "#FFB23C"];
   const ballX = random(0, width);
   const ballY = random(0, height);
   const ballColor = color(random(palette));

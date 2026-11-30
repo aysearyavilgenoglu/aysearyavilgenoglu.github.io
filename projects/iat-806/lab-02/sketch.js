@@ -14,14 +14,14 @@ function setup() {
   const canvas = createCanvas(800, 600);
   canvas.parent("sketch-holder");
 
-  leftColor = color(255, 102, 140);
-  rightColor = color(100, 210, 255);
+  leftColor = color("#F044FA");
+  rightColor = color("#C8DE58");
   resetBall();
 }
 
 function draw() {
   // A soft translucent background creates a trail behind the moving ball.
-  background(18, 22, 35, 28);
+  background(15, 16, 18, 28);
 
   if (!paused) {
     // The ball continues moving and changing size each frame.
@@ -34,8 +34,8 @@ function draw() {
     if (circleX >= width - radius || circleX < radius) {
       speedX = speedX * -1;
       sizeIncrement = sizeIncrement * -1;
-      leftColor = color(random(80, 255), random(80, 255), random(80, 255));
-      rightColor = color(random(80, 255), random(80, 255), random(80, 255));
+      leftColor = color(random(["#3552D0", "#7FA0FF", "#C8DE58", "#F044FA", "#FFB23C"]));
+      rightColor = color(random(["#3552D0", "#7FA0FF", "#C8DE58", "#F044FA", "#FFB23C"]));
     }
 
     // Bounce off the top and bottom walls.
@@ -60,8 +60,8 @@ function mousePressed() {
   // Clicking gives the ball a new direction and a fresh color combination.
   speedX = random(-12, 12);
   speedY = random(-10, 10);
-  leftColor = color(random(80, 255), random(80, 255), random(80, 255));
-  rightColor = color(random(80, 255), random(80, 255), random(80, 255));
+  leftColor = color(random(["#3552D0", "#7FA0FF", "#C8DE58", "#F044FA", "#FFB23C"]));
+  rightColor = color(random(["#3552D0", "#7FA0FF", "#C8DE58", "#F044FA", "#FFB23C"]));
 }
 
 function keyPressed() {

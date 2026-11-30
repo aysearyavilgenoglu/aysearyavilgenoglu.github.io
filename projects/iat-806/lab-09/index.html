@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the Building — Doğan Apartmanı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  :root { --paper: #F6F3EC; --ink: #17181B; --blue: #3552D0; --lime: #C8DE58; --grey: #5E5D59; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: Fraunces, Georgia, serif; }
+  a { color: var(--blue); }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding: 18px clamp(16px, 3vw, 48px); border-bottom: 3px solid var(--ink); }
+  .meta { font-family: Archivo, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; }
+  h1 { margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 62%; font-size: clamp(44px, 8vw, 120px); line-height: 0.88; }
+  h1 em { display: block; font-family: Fraunces, serif; font-weight: 500; font-style: italic; font-stretch: 100%; font-size: 0.32em; color: var(--blue); margin-top: 6px; }
+  main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(280px, 1.3fr); gap: 0; border-bottom: 1px solid var(--ink); }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  #sketch { border-right: 1px solid var(--ink); background: #fff; cursor: crosshair; line-height: 0; }
+  #sketch canvas { display: block; width: 100% !important; height: auto !important; }
+  aside { display: flex; flex-direction: column; gap: 16px; padding: 22px; }
+  .bubble { background: var(--ink); color: var(--paper); padding: 20px 22px; min-height: 150px; position: relative; }
+  .bubble #say { font-style: italic; font-size: 22px; line-height: 1.35; }
+  .bubble #where { margin-top: 12px; color: var(--lime); }
+  form { display: flex; gap: 8px; }
+  input { font: 16px Fraunces, serif; padding: 12px; border: 1.5px solid var(--ink); background: #fff; min-width: 0; flex: 1; }
+  button { font-family: Archivo, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; padding: 0 16px; min-height: 44px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips button { background: transparent; color: var(--ink); font-size: 11px; min-height: 34px; padding: 0 10px; }
+  #status { font-family: Archivo, sans-serif; font-size: 13px; color: var(--blue); min-height: 18px; }
+  #score { font-family: Archivo, sans-serif; font-weight: 700; }
+  .key { display: flex; flex-direction: column; gap: 6px; }
+  .key input { font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+  ol#log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; max-height: 340px; overflow: auto; }
+  #log li { border-top: 1px solid var(--ink); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+  #log b { font-family: Archivo, sans-serif; font-size: 14px; }
+  #log span { font-style: italic; }
+  #log code { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--grey); }
+  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; padding: 32px clamp(16px, 3vw, 48px) 56px; font-size: 17px; line-height: 1.55; }
+  .notes h2 { margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 62%; font-size: 34px; }
+  .notes pre { white-space: pre-wrap; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.6; background: var(--ink); color: #E9E7E1; padding: 18px; margin: 0; }
+  .howto { border: 1.5px solid var(--ink); padding: 14px 16px; background: #fff; }
+  .howto ol { margin: 8px 0 0; padding-left: 20px; font-size: 16px; line-height: 1.45; }
+  #places { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-family: Archivo, sans-serif; font-size: 13px; }
+  #places li { color: var(--grey); } #places li.on { color: var(--ink); font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ask the Building<em>Doğan Apartmanı remembers, and the x-ray shows where</em></h1>
+  <div class="meta">IAT 806 · Lab 09 · Creative AI · <a href="../../code.html">Code + Play</a> · <a href="https://github.com/aysearyavilgenoglu/aysearyavilgenoglu.github.io/tree/main/projects/iat-806/lab-09" target="_blank" rel="noopener">Source on GitHub</a></div>
+</header>
+
+<main>
+  <div id="sketch"></div>
+  <aside>
+    <div class="howto">
+      <div class="meta">How to play</div>
+      <ol>
+        <li>Ask the building a question, or click a dot on the drawing.</li>
+        <li>It answers as itself, and the x-ray lens flies to where that memory lives.</li>
+        <li>Each place it remembers turns into a star. Find all 8.</li>
+      </ol>
+    </div>
+    <div class="bubble"><div id="say">I have stood on this street since the 1890s. Ask me something.</div><div id="where" class="meta">waiting</div></div>
+    <form id="ask"><input id="q" placeholder="Who sits on your parapet?" autocomplete="off"><button>Ask</button></form>
+    <div class="chips">
+      <button type="button" data-q="Who gave you your name?">Your name?</button>
+      <button type="button" data-q="What did the film crews leave behind?">The films</button>
+      <button type="button" data-q="What do you hear at night?">At night</button>
+      <button type="button" data-q="Would you let me move in?">Can I move in?</button>
+    </div>
+    <div id="status"></div>
+    <div id="score"></div>
+    <ul id="places"></ul>
+    <!-- Only needed with OpenRouter. Never type the key into the code. -->
+    <label class="key"><span class="meta">OpenRouter key (only if you switch to openrouter.js)</span><input id="key" type="password" placeholder="sk-or-…" autocomplete="off"></label>
+    <ol id="log"></ol>
+  </aside>
+</main>
+
+<section class="notes">
+  <div>
+    <h2>How it works</h2>
+    <p>You talk to Doğan Apartmanı, a late-19th-century building in Galata that I drew for my AAV Editions collection. The model answers as the building, in three lines: a place, a mood and what it says.</p>
+    <p>The answer moves the sketch. The x-ray lens flies to the place the memory lives, takes the mood's colour and size, and that place lights up as a star. Find all eight places to hear the whole building. The building also remembers: every question and answer goes back into the next prompt.</p>
+    <p><b>Live page:</b> <a href="https://aysearyavilgenoglu.github.io/projects/iat-806/lab-09/">aysearyavilgenoglu.github.io/projects/iat-806/lab-09</a><br><b>Code:</b> <a href="https://github.com/aysearyavilgenoglu/aysearyavilgenoglu.github.io/tree/main/projects/iat-806/lab-09" target="_blank" rel="noopener">github.com/aysearyavilgenoglu/…/lab-09</a></p>
+    <p><b>Model:</b> WebLLM · Llama-3.2-1B-Instruct, running inside this tab (Chrome or Edge). The first question downloads the model, about 1 GB. [Add the other way you tried.]</p>
+  </div>
+  <div>
+    <h2>My prompt</h2>
+    <pre id="prompt-text"></pre>
+  </div>
+  <div>
+    <h2>What I noticed</h2>
+    <p>[What worked.]</p>
+    <p>[What surprised me.]</p>
+    <p>[How Ollama or WebLLM felt compared to OpenRouter.]</p>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/p5@1.11.1/lib/p5.min.js"></script>
+<!-- Keep ONE of these three; it has to come before building.js -->
+<!-- <script src="openrouter.js"></script> -->
+<!-- <script src="ollama.js"></script> -->
+<script type="module" src="webllm.js"></script> -->
+<script src="building.js"></script>
+<script>
+  // show the real prompt under the app (with the conversation left empty)
+  document.getElementById("prompt-text").textContent = buildPrompt("<the visitor's question>");
+</script>
+</body>
+</html>

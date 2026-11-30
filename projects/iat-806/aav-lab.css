@@ -1,0 +1,137 @@
+/* AAV · Code + Play lab skin
+   Shared look for the IAT806 sketch pages: dark "editor" room, AAV blue / lime / magenta.
+   Loaded after each page's own styles, so it only restyles the shell, never the sketch logic. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:ital,wght@1,500&family=JetBrains+Mono:wght@400;700&display=swap");
+
+:root {
+  --aav-ink: #0f1012;
+  --aav-panel: #17181b;
+  --aav-line: #2c2e34;
+  --aav-paper: #e9e7e1;
+  --aav-grey: #9a9fa8;
+  --aav-blue: #3552d0;
+  --aav-lime: #c8de58;
+  --aav-magenta: #f044fa;
+}
+
+body {
+  background: var(--aav-ink) !important;
+  color: var(--aav-paper) !important;
+  font-family: "JetBrains Mono", ui-monospace, monospace !important;
+}
+
+.page-shell {
+  max-width: 1080px !important;
+  padding: 28px 20px 72px !important;
+}
+
+/* back link → terminal path */
+.page-shell > a.btn,
+.page-shell > a:first-child,
+.topbar a.btn {
+  display: inline-block;
+  margin-bottom: 18px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  color: var(--aav-grey) !important;
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 13px !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+.page-shell > a.btn:hover,
+.page-shell > a:first-child:hover,
+.topbar a.btn:hover { color: var(--aav-lime) !important; }
+
+/* the sketch panel → an editor window */
+.canvas-wrap ,
+.animation-wrap ,
+.sketch-wrap ,
+.assignment-card {
+  position: relative;
+  padding: 44px 24px 24px !important;
+  background: var(--aav-panel) !important;
+  border: 1px solid var(--aav-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--aav-paper) !important;
+}
+.canvas-wrap::before,
+.animation-wrap::before,
+.sketch-wrap::before,
+.assignment-card::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--aav-magenta);
+  box-shadow: 16px 0 0 var(--aav-lime), 32px 0 0 #9daeff;
+}
+
+.canvas-wrap h1,
+.animation-wrap h1,
+.sketch-wrap h1,
+.assignment-card h1,
+.page-shell h1 {
+  margin: 0 0 10px !important;
+  font-family: "Archivo", sans-serif !important;
+  font-weight: 900 !important;
+  font-stretch: 62%;
+  font-size: clamp(40px, 6vw, 72px) !important;
+  line-height: 0.9 !important;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: var(--aav-lime) !important;
+}
+
+.canvas-wrap p,
+.animation-wrap p,
+.sketch-wrap p,
+.assignment-card p,
+.page-shell p {
+  color: var(--aav-grey) !important;
+  font-size: 14px !important;
+  line-height: 1.7 !important;
+  max-width: 720px;
+}
+.canvas-wrap > p:not(:has(a))::before,
+.animation-wrap > p:not(:has(a))::before,
+.sketch-wrap > p:not(:has(a))::before,
+.assignment-card > p:not(:has(a))::before { content: "// "; color: #5d616a; }
+
+.canvas-wrap a,
+.animation-wrap a,
+.sketch-wrap a,
+.assignment-card a,
+.page-shell p a { color: #9daeff !important; }
+.canvas-wrap kbd,
+.animation-wrap kbd,
+.sketch-wrap kbd,
+.assignment-card kbd,
+.canvas-wrap code,
+.animation-wrap code,
+.sketch-wrap code,
+.assignment-card code {
+  padding: 1px 6px;
+  background: var(--aav-ink);
+  border: 1px solid var(--aav-line);
+  border-radius: 0;
+  color: var(--aav-lime);
+  font-family: "JetBrains Mono", monospace;
+}
+
+#sketch-holder { margin-top: 18px; }
+canvas {
+  border-radius: 0 !important;
+  outline: 1px solid var(--aav-line);
+}
+
+.assignment-card > p.text-uppercase { color: var(--aav-magenta) !important; letter-spacing: .16em; font-size: 12px !important; }
+.assignment-card > p.text-uppercase::before { content: none !important; }
+.instruction-text:empty { display: none; }
+.canvas-wrap:has(#turtle-canvas) { flex-direction: column !important; align-items: flex-start !important; }
+.canvas-wrap:has(#turtle-canvas) #turtle-canvas { align-self: center; }

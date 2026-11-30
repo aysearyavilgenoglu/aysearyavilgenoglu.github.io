@@ -15,7 +15,7 @@ function setup() {
 
 // Draw a deep-space background, connect nearby balls, and update the swarm.
 function draw() {
-  background(10, 17, 35);
+  background(15, 16, 18);
   drawConnections();
 
   for (const ball of balls) {

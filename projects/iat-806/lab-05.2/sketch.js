@@ -2,13 +2,13 @@ let strokes = [];
 let cursorBallSize = 18;
 const BEND_RADIUS = 100;
 const BURST_COLORS = [
-  "#ff3b30",
-  "#ff7a00",
-  "#ffc400",
-  "#e83e8c",
-  "#8a2be2",
-  "#1769ff",
-  "#00a878",
+  "#3552D0",
+  "#5B6CF0",
+  "#7FA0FF",
+  "#C8DE58",
+  "#F044FA",
+  "#FF5A3C",
+  "#FFB23C",
 ];
 
 function setup() {
@@ -20,7 +20,7 @@ function setup() {
 }
 
 function draw() {
-  background(255);
+  background("#F6F3EC");
 
   for (const strokeData of strokes) {
     drawStroke(strokeData);

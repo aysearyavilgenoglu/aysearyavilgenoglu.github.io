@@ -1,4 +1,3 @@
-let turtleImage;
 let x;
 let y;
 let angle;
@@ -8,19 +7,15 @@ let trail;
 let drawingFinished;
 let particles;
 
-function preload() {
-  turtleImage = loadImage("../../../assets/img/IMG_6303.jpeg");
-}
-
 function setup() {
   const canvas = createCanvas(760, 520);
   canvas.parent("turtle-canvas");
-  background(255);
+  background("#F6F3EC");
   frameRate(10);
 
   trail = createGraphics(width, height);
   trail.clear();
-  trail.stroke("#d12525");
+  trail.stroke("#F044FA");
   trail.strokeWeight(3.2);
   trail.noFill();
 
@@ -35,7 +30,7 @@ function setup() {
 }
 
 function draw() {
-  background(255);
+  background("#F6F3EC");
 
   if (!drawingFinished && dist(width / 2, height / 2, x, y) <= maxRadius) {
     const nextX = x + cos(radians(angle)) * step;
@@ -100,7 +95,7 @@ function drawParticles() {
   for (const p of particles) {
     push();
     noStroke();
-    fill(200, 0, 0, p.alpha);
+    fill(240, 68, 250, p.alpha);
     drawMiniHeart(p.x, p.y, p.size);
     pop();
   }
@@ -122,20 +117,17 @@ function drawMiniHeart(px, py, s) {
 }
 
 function drawCircularHead() {
-  const headSize = 52;
-  const circleMask = createGraphics(headSize, headSize);
-  circleMask.clear();
-  const ctx = circleMask.drawingContext;
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(headSize / 2, headSize / 2, headSize / 2, 0, Math.PI * 2);
-  ctx.clip();
-  circleMask.imageMode(CENTER);
-  circleMask.image(turtleImage, headSize / 2, headSize / 2, headSize, headSize);
-  ctx.restore();
-
+  // the turtle is now a small AAV-blue star instead of a photo
+  const r = 14;
   push();
-  imageMode(CENTER);
-  image(circleMask, x, y, headSize, headSize);
+  noStroke();
+  fill("#3552D0");
+  beginShape();
+  for (let k = 0; k < 8; k++) {
+    const a = (k * PI) / 4 - HALF_PI;
+    const rr = k % 2 === 0 ? r : r * 0.28;
+    vertex(x + cos(a) * rr, y + sin(a) * rr);
+  }
+  endShape(CLOSE);
   pop();
 }

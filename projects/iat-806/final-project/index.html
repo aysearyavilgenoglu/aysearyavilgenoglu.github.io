@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PULSE / SPACE — working prototype · Arya Vilgenoğlu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:ital,wght@1,500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0B0C10; --paper:#F6F3EC; --blue:#3552D0; --lime:#C8DE58; --mag:#F044FA; --grey:#9A9FA8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--ink); color: var(--paper); overflow: hidden; font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  .panel { position: fixed; inset: 0; display: flex; padding: 24px; background: rgba(11,12,16,0.78); backdrop-filter: blur(6px); z-index: 10; overflow-y: auto; }
+  .panel[hidden] { display: none; }
+  .card { margin: auto; width: min(980px, 100%); display: flex; flex-direction: column; gap: 28px; }
+  h1 { margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 62%; font-size: clamp(64px, 10vw, 140px); line-height: .85; color: var(--lime); position: relative; padding-bottom: .25em; }
+  h1 em { position: absolute; left: 22%; bottom: 0; font-family: Fraunces, serif; font-style: italic; font-weight: 500; font-size: .3em; color: var(--mag); white-space: nowrap; }
+  .lede { margin: 0; color: var(--grey); font-size: 14px; line-height: 1.7; max-width: 640px; }
+  .step { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #2C2E34; padding-top: 16px; }
+  .step h2 { margin: 0; font-size: 13px; letter-spacing: .16em; font-weight: 700; color: var(--lime); }
+  .opts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .opt { min-height: 48px; padding: 10px 16px; border: 1.5px solid #44464C; background: transparent; color: var(--paper); font: inherit; font-size: 14px; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 4px; }
+  .opt small { color: var(--grey); font-size: 11px; }
+  .opt[aria-pressed="true"] { border-color: var(--lime); background: rgba(200,222,88,.08); }
+  .opt:focus-visible, .go:focus-visible { outline: 2px solid var(--mag); outline-offset: 2px; }
+  .go { align-self: flex-start; min-height: 56px; padding: 0 28px; border: none; background: var(--lime); color: var(--ink); font: inherit; font-weight: 700; font-size: 16px; letter-spacing: .1em; cursor: pointer; }
+  .status { font-size: 12px; color: var(--grey); min-height: 1.4em; }
+  .status.err { color: var(--mag); }
+  #hud { position: fixed; left: 20px; bottom: 20px; z-index: 5; display: flex; gap: 22px; align-items: flex-end; font-size: 12px; color: var(--grey); pointer-events: none; text-shadow: 0 0 8px #000; }
+  #hud b { display: block; font-family: Archivo, sans-serif; font-stretch: 62%; font-weight: 900; font-size: 64px; line-height: .9; color: var(--paper); }
+  #hud .state { font-family: Fraunces, serif; font-style: italic; font-size: 26px; color: var(--lime); }
+  #hud[hidden] { display: none; }
+  #keys { position: fixed; right: 20px; bottom: 20px; z-index: 5; font-size: 11px; color: #6B6F78; text-align: right; line-height: 1.8; pointer-events: none; }
+  #keys[hidden] { display: none; }
+  body.light #hud { color: #55585F; text-shadow: none; }
+  body.light #hud b { color: var(--ink); }
+  body.light #hud .state { color: var(--blue); }
+  body.light #keys { color: #6B6F78; }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Real-time visualization driven by heart rate and voice"></canvas>
+
+<div id="hud" hidden aria-live="polite">
+  <div><b id="bpm">--</b>BPM</div>
+  <div><span class="state" id="state">waiting</span><br><span id="src">source</span></div>
+</div>
+<div id="keys" hidden>H hud · F fullscreen · 1 2 3 4 vis · S setup · E export csv<br>simulated: ↑ ↓ change bpm</div>
+
+<div class="panel" id="setup">
+  <div class="card">
+    <h1>PULSE / SPACE<em>a room that feels you back</em></h1>
+    <p class="lede">A heart-rate sensor reads the visitor in real time; the room answers with projected light. Choose the data, choose the visualization, then initiate. (Working prototype — final project milestone.)</p>
+
+    <div class="step">
+      <h2>01 · SELECT DATA</h2>
+      <div class="opts" data-group="source">
+        <button class="opt" data-val="sim" aria-pressed="true">Simulated heart<small>demo / no hardware</small></button>
+        <button class="opt" data-val="ble" aria-pressed="false">Heart rate · Bluetooth<small>chest strap / watch (BLE HR service)</small></button>
+        <button class="opt" data-val="serial" aria-pressed="false">Heart rate · Arduino<small>USB serial, one BPM per line</small></button>
+      </div>
+      <div class="opts" data-group="voice" data-multi="1">
+        <button class="opt" data-val="voice" aria-pressed="false">+ Voice · microphone<small>loudness adds energy to the room</small></button>
+      </div>
+    </div>
+
+    <div class="step">
+      <h2>02 · SELECT VIS</h2>
+      <div class="opts" data-group="vis">
+        <button class="opt" data-val="0" aria-pressed="true">Vis 1 · Thermal<small>an inflated body of light; every beat swells it, arousal heats its colours</small></button>
+        <button class="opt" data-val="1" aria-pressed="false">Vis 2 · Flow<small>strokes swirl faster as the heart rises</small></button>
+        <button class="opt" data-val="2" aria-pressed="false">Vis 3 · Pulse<small>every heartbeat sends a ring through the room</small></button>
+        <button class="opt" data-val="3" aria-pressed="false">Vis 4 · Bloom<small>particles gather when calm, scatter when excited</small></button>
+      </div>
+    </div>
+
+    <div class="step">
+      <h2>03 · INITIATE</h2>
+      <button class="go" id="go">INITIATE ▶</button>
+      <div class="status" id="status" role="status"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   PULSE / SPACE — architecture follows the sketch:
+   SENSOR  →  DATA MANAGER / TRANSFORM  →  VIS MANAGER (+ UI)  →  VIS 1..n
+   ===================================================================== */
+
+const PALETTES = {
+  // calm → attentive → excited  (AAV palette + warm accents for arousal)
+  calm:    ['#3552D0', '#5B6CF0', '#7FA0FF', '#8E5BE8', '#2A3AA0'],
+  mid:     ['#3552D0', '#C8DE58', '#5BD6C0', '#F044FA', '#7FA0FF'],
+  excited: ['#F044FA', '#FF5A3C', '#FFB23C', '#C8DE58', '#FF3C8A'],
+};
+
+/* ---------------- SENSOR LAYER ---------------- */
+const Sensor = {
+  kind: 'sim', bpm: null, rr: [], voice: 0, onBeat: null,
+  simBpm: 72, simTarget: 72,
+
+  async start(kind, withVoice) {
+    this.kind = kind;
+    if (kind === 'ble') await this.startBLE();
+    if (kind === 'serial') await this.startSerial();
+    if (withVoice) await this.startVoice();
+  },
+
+  // Standard Bluetooth "Heart Rate" GATT service (0x180D) — Polar, Garmin straps, many watches in broadcast mode
+  async startBLE() {
+    if (!navigator.bluetooth) throw new Error('Web Bluetooth is not available here. Use Chrome/Edge on desktop or Android, from a local file or https page.');
+    const device = await navigator.bluetooth.requestDevice({ filters: [{ services: ['heart_rate'] }] });
+    const server = await device.gatt.connect();
+    const service = await server.getPrimaryService('heart_rate');
+    const ch = await service.getCharacteristic('heart_rate_measurement');
+    ch.addEventListener('characteristicvaluechanged', (e) => {
+      const v = e.target.value; const flags = v.getUint8(0);
+      let i = 1; const bpm = (flags & 1) ? v.getUint16(i, true) : v.getUint8(i); i += (flags & 1) ? 2 : 1;
+      if (flags & 8) i += 2;                               // energy expended present
+      if (flags & 16) for (; i + 1 < v.byteLength; i += 2) this.rr.push(v.getUint16(i, true) / 1024); // RR in s
+      this.bpm = bpm;
+    });
+    await ch.startNotifications();
+    device.addEventListener('gattserverdisconnected', () => UI.status('Sensor disconnected.', true));
+  },
+
+  // Arduino / pulse sensor: sketch prints one number per line (e.g. "BPM:74" or "74")
+  async startSerial() {
+    if (!navigator.serial) throw new Error('Web Serial is not available here. Use Chrome/Edge on desktop, from a local file or https page.');
+    const port = await navigator.serial.requestPort();
+    await port.open({ baudRate: 9600 });
+    const reader = port.readable.pipeThrough(new TextDecoderStream()).getReader();
+    let buf = '';
+    (async () => {
+      for (;;) {
+        const { value, done } = await reader.read(); if (done) break;
+        buf += value; const lines = buf.split(/\r?\n/); buf = lines.pop();
+        for (const l of lines) { const n = parseFloat((l.match(/-?\d+(\.\d+)?/) || [])[0]); if (n > 30 && n < 220) this.bpm = n; }
+      }
+    })();
+  },
+
+  async startVoice() {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const an = ctx.createAnalyser(); an.fftSize = 1024;
+    ctx.createMediaStreamSource(stream).connect(an);
+    const buf = new Float32Array(an.fftSize);
+    const tick = () => { an.getFloatTimeDomainData(buf); let s = 0; for (const x of buf) s += x * x; this.voice = Math.sqrt(s / buf.length); requestAnimationFrame(tick); };
+    tick();
+  },
+
+  // simulated heart: slow random walk, arrow keys push it
+  updateSim(dt) {
+    if (Math.random() < dt * 0.25) this.simTarget = 60 + Math.random() * 45;
+    this.simBpm += (this.simTarget - this.simBpm) * dt * 0.4;
+    this.bpm = this.simBpm + Math.sin(performance.now() / 900) * 1.5;
+  },
+};
+
+/* ---------------- DATA MANAGER / TRANSFORM ---------------- */
+const Data = {
+  smooth: null, baseline: null, samples: [], startT: 0, arousal: 0, energy: 0, variability: 0,
+  log: [], nextBeat: 0, beatCount: 0,
+
+  reset() { this.smooth = null; this.baseline = null; this.samples = []; this.startT = performance.now(); this.log = []; this.nextBeat = 0; },
+
+  update(dt, now) {
+    if (Sensor.kind === 'sim') Sensor.updateSim(dt);
+    const raw = Sensor.bpm; if (raw == null) return;
+    this.smooth = this.smooth == null ? raw : this.smooth + (raw - this.smooth) * Math.min(1, dt * 1.5);
+    this.samples.push(raw); if (this.samples.length > 600) this.samples.shift();
+
+    // baseline = personal resting reference from the first 20 s, then drifts very slowly
+    const t = (now - this.startT) / 1000;
+    const mean = this.samples.reduce((a, b) => a + b, 0) / this.samples.length;
+    if (t < 20 || this.baseline == null) this.baseline = mean; else this.baseline += (this.smooth - this.baseline) * dt * 0.005;
+
+    const sd = Math.sqrt(this.samples.reduce((a, b) => a + (b - mean) ** 2, 0) / this.samples.length);
+    this.variability = Math.min(1, sd / 8);
+    this.arousal = Math.max(-1, Math.min(1, (this.smooth - this.baseline) / 20));     // -1 calm … +1 excited
+    this.energy += ((Sensor.voice * 8) - this.energy) * Math.min(1, dt * 4);          // voice loudness 0…~1
+
+    // beat events: scheduled from the current BPM (RR intervals if the sensor sends them)
+    if (now >= this.nextBeat) {
+      const rr = Sensor.rr.length ? Sensor.rr.shift() : 60 / this.smooth;
+      this.nextBeat = now + rr * 1000; this.beatCount++; VisManager.beat();
+    }
+    if (Math.floor(t * 2) !== this._lastLog) { this._lastLog = Math.floor(t * 2); this.log.push([t.toFixed(1), raw.toFixed(1), this.baseline.toFixed(1), this.arousal.toFixed(3), this.energy.toFixed(3)]); }
+  },
+
+  stateWord() { return this.baseline == null ? 'listening' : (performance.now() - this.startT < 20000 ? 'calibrating' : this.arousal < -0.25 ? 'calm' : this.arousal > 0.35 ? 'excited' : 'attentive'); },
+
+  exportCSV() {
+    const rows = [['t_s', 'bpm_raw', 'baseline', 'arousal', 'voice_energy'], ...this.log].map(r => r.join(',')).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows], { type: 'text/csv' }));
+    a.download = 'pulse-space-session-' + new Date().toISOString().slice(0, 19).replace(/:/g, '') + '.csv'; a.click();
+  },
+};
+
+/* ---------------- VIS MANAGER ---------------- */
+const cvs = document.getElementById('c'); const ctx = cvs.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+function resize() { DPR = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cvs.width = W * DPR; cvs.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.fillStyle = '#0B0C10'; ctx.fillRect(0, 0, W, H); VisManager.current?.init?.(); }
+addEventListener('resize', resize);
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+function hex(h) { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
+function mixPal(a) { // arousal -1..1 → blended palette
+  const [p, q, t] = a < 0 ? [PALETTES.calm, PALETTES.mid, a + 1] : [PALETTES.mid, PALETTES.excited, a];
+  return p.map((c, i) => { const x = hex(c), y = hex(q[i]); return `rgb(${lerp(x[0], y[0], t) | 0},${lerp(x[1], y[1], t) | 0},${lerp(x[2], y[2], t) | 0})`; });
+}
+// smooth pseudo-noise flow field
+function field(x, y, z) { return Math.sin(x * 0.0021 + z) * 1.7 + Math.cos(y * 0.0026 - z * 0.7) * 1.3 + Math.sin((x + y) * 0.0011 + z * 0.4) * 1.1; }
+
+const Vis = [
+  { name: 'Thermal', balls: [], off: null, octx: null, grain: null, stars: [],
+    init() {
+      const s = 6; this.w = Math.max(80, Math.round(W / s)); this.h = Math.max(60, Math.round(H / s));
+      this.off = document.createElement('canvas'); this.off.width = this.w; this.off.height = this.h; this.octx = this.off.getContext('2d');
+      this.img = this.octx.createImageData(this.w, this.h);
+      this.balls = [[0.50, 0.47, 0.17, 0.0], [0.36, 0.34, 0.12, 1.7], [0.66, 0.30, 0.11, 3.1], [0.70, 0.64, 0.13, 4.4], [0.36, 0.68, 0.12, 5.2], [0.54, 0.76, 0.09, 2.4]];
+      // static film grain tile
+      this.grain = document.createElement('canvas'); this.grain.width = 256; this.grain.height = 256; const g = this.grain.getContext('2d'), gd = g.createImageData(256, 256);
+      for (let i = 0; i < gd.data.length; i += 4) { const v = Math.random() * 255; gd.data[i] = gd.data[i + 1] = gd.data[i + 2] = v; gd.data[i + 3] = 22; }
+      g.putImageData(gd, 0, 0); this.grainPat = ctx.createPattern(this.grain, 'repeat');
+      this.stars = [[0.86, 0.16, 0.05, '#3552D0'], [0.12, 0.82, 0.032, '#3552D0'], [0.9, 0.84, 0.022, '#C8DE58'], [0.18, 0.2, 0.018, '#F044FA']];
+    },
+    draw(dt, t, pal, A, E, pulse) {
+      const { w, h, img } = this, d = img.data, m = Math.min(w, h);
+      const swell = 1 + pulse * 0.16 + (A + 1) * 0.08 + E * 0.1, freq = 1.6 + (A + 1) * 0.8, flow = t * (0.06 + (A + 1) * 0.12);
+      // thermal stops: magenta → coral → lime → sky → blue → magenta; calm leans blue, excited leans warm
+      const warm = (A + 1) / 2, stops = [[240, 68, 250], [255, 110, 90], [200, 222, 88], [150, 175, 245], [53, 82, 208], [240, 68, 250]];
+      const B = this.balls.map(([x, y, r, ph]) => [(x + Math.sin(t * 0.21 + ph) * 0.05) * w, (y + Math.cos(t * 0.17 + ph * 1.3) * 0.05) * h, (r * m * swell) ** 2]);
+      for (let j = 0, i = 0; j < h; j++) for (let k = 0; k < w; k++, i += 4) {
+        let f = 0; for (const b of B) { const dx = k - b[0], dy = j - b[1]; f += b[2] / (dx * dx + dy * dy + 1); }
+        if (f > 1) {
+          let hv = 1 - 1 / f; hv += 0.045 * Math.sin(k * 0.35 + t) * Math.cos(j * 0.28 - t * 0.8) * (1 + E * 2);
+          let u = ((hv * freq + flow + (1 - warm) * 0.55) % 1 + 1) % 1 * 5, n = Math.floor(u), fr = u - n, p0 = stops[n], p1 = stops[n + 1];
+          d[i] = p0[0] + (p1[0] - p0[0]) * fr; d[i + 1] = p0[1] + (p1[1] - p0[1]) * fr; d[i + 2] = p0[2] + (p1[2] - p0[2]) * fr; d[i + 3] = 255;
+        } else if (f > 0.72 && Math.random() < (f - 0.72) / 0.28 * 0.85) { d[i] = 240; d[i + 1] = 68; d[i + 2] = 250; d[i + 3] = 255; }
+        else { d[i] = 236; d[i + 1] = 236; d[i + 2] = 240; d[i + 3] = 255; }
+      }
+      this.octx.putImageData(img, 0, 0);
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(this.off, 0, 0, W, H);
+      ctx.fillStyle = this.grainPat; ctx.fillRect(0, 0, W, H);
+      for (const [x, y, r, c] of this.stars) { // four-point stars, twinkle on the beat
+        const R = r * Math.min(W, H) * (1 + pulse * 0.35), cx = x * W, cy = y * H;
+        ctx.fillStyle = c; ctx.beginPath();
+        for (let q = 0; q < 8; q++) { const a = q * Math.PI / 4 - Math.PI / 2, rr = q % 2 ? R * 0.22 : R; ctx.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); }
+        ctx.fill();
+      }
+    } },
+  { name: 'Flow', parts: [],
+    init() { this.parts = Array.from({ length: Math.round(W * H / 420) }, () => ({ x: Math.random() * W, y: Math.random() * H, c: Math.random() * 5 | 0, life: Math.random() * 200 })); },
+    draw(dt, t, pal, A, E, pulse) {
+      ctx.fillStyle = `rgba(11,12,16,${0.06 + (1 - Math.abs(A)) * 0.04})`; ctx.fillRect(0, 0, W, H);
+      const speed = 60 + (A + 1) * 90 + E * 120 + pulse * 140, z = t * (0.05 + (A + 1) * 0.08);
+      ctx.lineWidth = 0.6 + (A + 1) * 0.9 + pulse * 1.2; ctx.lineCap = 'round';
+      for (const p of this.parts) {
+        const a = field(p.x, p.y, z), dx0 = p.x - W / 2, dy0 = p.y - H / 2, r = Math.hypot(dx0, dy0) + 1, sw = 0.35 * (A + 1);
+        let vx = Math.cos(a) - dy0 / r * sw, vy = Math.sin(a) + dx0 / r * sw; const m = Math.hypot(vx, vy) || 1;
+        const nx = p.x + vx / m * speed * dt, ny = p.y + vy / m * speed * dt;
+        ctx.strokeStyle = pal[p.c]; ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(nx, ny); ctx.stroke();
+        p.x = nx; p.y = ny; p.life -= dt * 60;
+        if (p.life < 0 || p.x < 0 || p.x > W || p.y < 0 || p.y > H) { p.x = Math.random() * W; p.y = Math.random() * H; p.life = 100 + Math.random() * 200; }
+      }
+      ctx.globalAlpha = 1;
+    } },
+  { name: 'Pulse', rings: [],
+    init() { this.rings = []; ctx.fillStyle = '#0B0C10'; ctx.fillRect(0, 0, W, H); },
+    beat(pal, A) { this.rings.push({ r: 0, c: pal[(Data.beatCount + 1) % 5], w: 2 + (A + 1) * 6, x: W / 2 + (Math.random() - .5) * W * .3 * (A + 1), y: H / 2 + (Math.random() - .5) * H * .3 * (A + 1) }); },
+    draw(dt, t, pal, A, E) {
+      ctx.fillStyle = 'rgba(11,12,16,0.12)'; ctx.fillRect(0, 0, W, H);
+      const grow = 160 + (A + 1) * 220 + E * 300, maxR = Math.hypot(W, H) * 0.6;
+      for (const g of this.rings) {
+        g.r += grow * dt; const k = 1 - g.r / maxR; if (k <= 0) continue;
+        ctx.globalAlpha = k; ctx.strokeStyle = g.c; ctx.lineWidth = g.w * (0.4 + k);
+        ctx.beginPath();
+        for (let i = 0; i <= 120; i++) { const th = i / 120 * Math.PI * 2, wob = 1 + Math.sin(th * 6 + t * 2) * 0.03 * (A + 1) + E * 0.05 * Math.sin(th * 13 + t * 9); const px = g.x + Math.cos(th) * g.r * wob, py = g.y + Math.sin(th) * g.r * wob; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1; this.rings = this.rings.filter(g => g.r < maxR);
+    } },
+  { name: 'Bloom', parts: [],
+    init() { this.parts = Array.from({ length: 1400 }, (_, i) => ({ a: Math.random() * Math.PI * 2, d: Math.random(), s: 0.3 + Math.random(), c: i % 5, x: W / 2, y: H / 2 })); ctx.fillStyle = '#0B0C10'; ctx.fillRect(0, 0, W, H); },
+    draw(dt, t, pal, A, E, pulse) {
+      ctx.fillStyle = 'rgba(11,12,16,0.18)'; ctx.fillRect(0, 0, W, H);
+      const R = Math.min(W, H) * (0.18 + (A + 1) * 0.22 + pulse * 0.06), scatter = Math.max(0, A) * 0.9 + E;
+      for (const p of this.parts) {
+        p.a += dt * p.s * (0.2 + (A + 1) * 0.5);
+        const r = R * (0.3 + p.d * 0.9) * (1 + Math.sin(t * 1.3 + p.d * 9) * 0.06), jx = (Math.random() - .5) * scatter * 30, jy = (Math.random() - .5) * scatter * 30;
+        const tx = W / 2 + Math.cos(p.a) * r + jx, ty = H / 2 + Math.sin(p.a * (1 + A * 0.3)) * r * 0.8 + jy;
+        p.x = lerp(p.x, tx, Math.min(1, dt * 3)); p.y = lerp(p.y, ty, Math.min(1, dt * 3));
+        ctx.fillStyle = pal[p.c]; ctx.globalAlpha = 0.8; const sz = 1 + (A + 1) * 1.5 + pulse * 2;
+        ctx.beginPath(); ctx.arc(p.x, p.y, sz, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    } },
+];
+
+const VisManager = {
+  current: null, idx: 0, pulse: 0,
+  set(i) { this.idx = i; this.current = Vis[i]; document.body.classList.toggle('light', i === 0); this.current.init(); },
+  beat() { this.pulse = 1; this.current?.beat?.(mixPal(Data.arousal), Data.arousal); },
+  frame(dt, t) { this.pulse = Math.max(0, this.pulse - dt * 3); this.current.draw(dt, t, mixPal(Data.arousal), Data.arousal, Math.min(1, Data.energy), this.pulse); },
+};
+
+/* ---------------- UI ---------------- */
+const UI = {
+  sel: { source: 'sim', vis: '0', voice: false },
+  status(msg, err) { const s = document.getElementById('status'); s.textContent = msg; s.className = 'status' + (err ? ' err' : ''); },
+};
+document.querySelectorAll('.opts').forEach(g => g.addEventListener('click', e => {
+  const b = e.target.closest('.opt'); if (!b) return;
+  if (g.dataset.multi) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); UI.sel.voice = on; return; }
+  g.querySelectorAll('.opt').forEach(o => o.setAttribute('aria-pressed', o === b)); UI.sel[g.dataset.group] = b.dataset.val;
+}));
+
+let running = false, last = 0;
+document.getElementById('go').addEventListener('click', async () => {
+  UI.status('Connecting…');
+  try { await Sensor.start(UI.sel.source, UI.sel.voice); }
+  catch (err) { UI.status(err.message + ' — falling back to simulated heart.', true); Sensor.kind = 'sim'; await new Promise(r => setTimeout(r, 1600)); }
+  Data.reset(); VisManager.set(+UI.sel.vis);
+  document.getElementById('setup').hidden = true; document.getElementById('hud').hidden = false; document.getElementById('keys').hidden = false;
+  document.getElementById('src').textContent = { sim: 'simulated heart', ble: 'bluetooth sensor', serial: 'arduino sensor' }[Sensor.kind] + (UI.sel.voice ? ' + voice' : '');
+  if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); }
+});
+
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  Data.update(dt, now); VisManager.frame(dt, now / 1000);
+  if (Data.smooth) document.getElementById('bpm').textContent = Math.round(Data.smooth);
+  document.getElementById('state').textContent = Data.stateWord();
+  requestAnimationFrame(loop);
+}
+
+addEventListener('keydown', e => {
+  if (document.getElementById('setup').hidden === false) return;
+  const k = e.key.toLowerCase();
+  if (k === 'h') { const h = document.getElementById('hud'); h.hidden = !h.hidden; document.getElementById('keys').hidden = h.hidden; }
+  if (k === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  if (k === 's') document.getElementById('setup').hidden = false;
+  if (k === 'e') Data.exportCSV();
+  if ('1234'.includes(k)) VisManager.set(+k - 1);
+  if (Sensor.kind === 'sim' && e.key === 'ArrowUp') Sensor.simTarget = Math.min(160, Sensor.simTarget + 12);
+  if (Sensor.kind === 'sim' && e.key === 'ArrowDown') Sensor.simTarget = Math.max(50, Sensor.simTarget - 12);
+});
+
+resize();
+</script>
+</body>
+</html>
