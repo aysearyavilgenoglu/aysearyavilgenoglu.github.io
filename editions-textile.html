@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Archivo:wdth,wght@62..125,100..900&family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
 <style>*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:#F6F3EC;color:#17181B}
 img{max-width:100%}a{color:inherit}button{font:inherit}:focus-visible{outline:2px solid #3552D0;outline-offset:3px}
-@media (max-width:700px){header a{font-size:clamp(30px,11vw,56px)!important}
+@media (max-width:700px){.aav-gridbg{display:none!important}[style*="margin-left: -32px"]{margin-left:0!important;padding-left:0!important;border-left:0!important}[style*="grid-template-columns: subgrid"]{grid-template-columns:repeat(6,minmax(0,1fr))!important;column-gap:8px!important}header a{font-size:clamp(30px,11vw,56px)!important}
 [style*="flex: 1 1"],[style*="flex: 2 1"],[style*="flex: 3 1"]{flex-basis:100%!important;min-width:0!important}
 [style*="padding: 40px"],[style*="padding: 36px"]{padding:22px!important}
 [style*="padding: 28px 28px 32px"]{padding:20px!important}
@@ -25,7 +25,8 @@ body{margin:0}
 a{color:#17181B}a:hover{color:#3552D0}
 </style>
 </head><body>
-<div style="width: 100%; min-height: 100vh; box-sizing: border-box; background-color: #F6F3EC; background-image: linear-gradient(#DCE7EA 1px, transparent 1px), linear-gradient(90deg, #DCE7EA 1px, transparent 1px); background-size: 100px 100px; color: #17181B; font-family: 'Source Serif 4', Georgia, serif">
+<div style="width: 100%; min-height: 100vh; box-sizing: border-box; background-color: #F6F3EC; position: relative; z-index: 0; color: #17181B; font-family: 'Source Serif 4', Georgia, serif">
+<div class="aav-gridbg" aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; pointer-events: none"><div style="max-width: 1440px; height: 100%; margin: 0 auto; box-sizing: border-box; padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px)"><div style="height: 100%; background-image: linear-gradient(90deg, #DCE7EA 1px, transparent 1px), linear-gradient(90deg, transparent calc(100% - 33px), #DCE7EA calc(100% - 33px), #DCE7EA calc(100% - 32px), transparent calc(100% - 32px)), linear-gradient(#DCE7EA 1px, transparent 1px); background-size: calc((100% + 32px) / 12) 100%, calc((100% + 32px) / 12) 100%, 100% 100px"></div></div></div>
 
 <div style="width: 100%; background: #F6F3EC; color: #17181B">
 <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 2vw; padding: 18px clamp(16px, 3vw, 48px) 10px; border-bottom: 3px solid #17181B">
@@ -102,14 +103,14 @@ a{color:#17181B}a:hover{color:#3552D0}
 </div>
 <div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 32px; column-gap: 32px; padding-bottom: 56px">
 
-<a href="poster.html" style="grid-column: span 3; display: flex; flex-direction: column; gap: 10px; text-decoration: none; min-width: 0">
-<span style="position: relative; display: block"><img src="assets/aav/9163541a0634.jpg" alt="Tote Bag — Doğan Apartmanı illustration" style="width: 100%; height: 280px; object-fit: cover; object-position: center; display: block; border: 1px solid #17181B; box-sizing: border-box"><span style="position: absolute; top: 10px; left: 10px"><span style="display: inline-block; padding: 6px 10px; background: #C8DE58; color: #17181B; font-family: Archivo, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em">NEW</span></span></span>
+<a href="#" style="grid-column: span 3; display: flex; flex-direction: column; gap: 10px; text-decoration: none; min-width: 0">
+<span style="position: relative; display: block"><img src="assets/aav/9163541a0634.jpg" alt="Tote Bag — Doğan Apartmanı illustration" style="width: 100%; height: 280px; object-fit: cover; object-position: center; display: block; border: 1px solid #17181B; box-sizing: border-box; opacity: 0.35; filter: grayscale(1)"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><span style="display: inline-block; padding: 8px 14px; background: #17181B; color: #F6F3EC; font-family: Archivo, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.18em">COMING SOON</span></span></span>
 <span style="display: flex; justify-content: space-between; gap: 8px; align-items: baseline"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 21px">Tote Bag</span><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 14px">[PRICE]</span></span>
 <span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">TEXTILE · DOĞAN APARTMANI</span>
 </a>
 
-<a href="poster.html" style="grid-column: span 3; display: flex; flex-direction: column; gap: 10px; text-decoration: none; min-width: 0">
-<span style="position: relative; display: block"><img src="assets/aav/ec8c7d2d8f44.jpg" alt="T-shirt — Doğan Apartmanı illustration" style="width: 100%; height: 280px; object-fit: cover; object-position: center; display: block; border: 1px solid #17181B; box-sizing: border-box"><span style="position: absolute; top: 10px; left: 10px"><span style="display: inline-block; padding: 6px 10px; background: #C8DE58; color: #17181B; font-family: Archivo, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em">NEW</span></span></span>
+<a href="#" style="grid-column: span 3; display: flex; flex-direction: column; gap: 10px; text-decoration: none; min-width: 0">
+<span style="position: relative; display: block"><img src="assets/aav/ec8c7d2d8f44.jpg" alt="T-shirt — Doğan Apartmanı illustration" style="width: 100%; height: 280px; object-fit: cover; object-position: center; display: block; border: 1px solid #17181B; box-sizing: border-box; opacity: 0.35; filter: grayscale(1)"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><span style="display: inline-block; padding: 8px 14px; background: #17181B; color: #F6F3EC; font-family: Archivo, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.18em">COMING SOON</span></span></span>
 <span style="display: flex; justify-content: space-between; gap: 8px; align-items: baseline"><span style="font-family: Fraunces, serif; font-weight: 700; font-size: 21px">T-shirt</span><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 14px">[PRICE]</span></span>
 <span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">TEXTILE · DOĞAN APARTMANI</span>
 </a>
