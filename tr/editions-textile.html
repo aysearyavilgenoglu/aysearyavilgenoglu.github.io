@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Archivo:wdth,wght@62..125,100..900&family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
 <style>*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:#F6F3EC;color:#17181B}
 img{max-width:100%}a{color:inherit}button{font:inherit}:focus-visible{outline:2px solid #3552D0;outline-offset:3px}
-@media (max-width:700px){.aav-gridbg{display:none!important}[style*="margin-left: -32px"]{margin-left:0!important;padding-left:0!important;border-left:0!important}[style*="grid-template-columns: subgrid"]{grid-template-columns:repeat(6,minmax(0,1fr))!important;column-gap:8px!important}header a{font-size:clamp(30px,11vw,56px)!important}
+@media (max-width:700px){.aav-gridbg{display:none!important}[style*="margin-left: -32px"]{margin-left:0!important;padding-left:0!important;border-left:0!important}[style*="grid-template-columns: subgrid"]{grid-template-columns:repeat(6,minmax(0,1fr))!important;column-gap:8px!important}form [style*="grid-template-columns: subgrid"]>*{grid-column:1/-1!important}header a{font-size:clamp(30px,11vw,56px)!important}
 [style*="flex: 1 1"],[style*="flex: 2 1"],[style*="flex: 3 1"]{flex-basis:100%!important;min-width:0!important}
 [style*="padding: 40px"],[style*="padding: 36px"]{padding:22px!important}
 [style*="padding: 28px 28px 32px"]{padding:20px!important}
@@ -119,17 +119,17 @@ a{color:#17181B}a:hover{color:#3552D0}
 </section>
 
 <footer style="width: 100%; box-sizing: border-box; background: #3552D0; color: #FFFFFF; padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px); padding-top: 48px; padding-bottom: 32px">
-<div style="max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
-<form style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.5); padding-bottom: 32px">
-<div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px">
+<div style="max-width: calc(1440px - 2 * clamp(16px, 3vw, 48px)); margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<form style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 20px; align-items: end; border-bottom: 1px solid rgba(255,255,255,0.5); padding-bottom: 32px">
+<div style="grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 10px">
 <span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.2em; color: #C8DE58">AAV BÜLTENİ</span>
 <span style="font-family: Fraunces, serif; font-weight: 700; font-size: clamp(28px, 3vw, 40px); line-height: 1.15">Yeni koleksiyonlar, dersler ve atölyeler: ilk sen duy.</span>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
-<label style="display: flex; flex-direction: column; gap: 6px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.18em">E-POSTA
-<input type="email" placeholder="sen@studyo.com" style="min-height: 48px; width: 280px; max-width: 100%; box-sizing: border-box; padding: 0 14px; border: 2px solid #FFFFFF; background: transparent; color: #FFFFFF; font-family: 'Source Serif 4', serif; font-size: 17px">
+<div style="grid-column: 7 / span 6; display: grid; grid-template-columns: subgrid; row-gap: 10px; align-items: end">
+<label style="grid-column: span 4; display: flex; flex-direction: column; gap: 6px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.18em">E-POSTA
+<input type="email" placeholder="sen@studyo.com" style="min-height: 48px; width: 100%; box-sizing: border-box; padding: 0 14px; border: 2px solid #FFFFFF; background: transparent; color: #FFFFFF; font-family: 'Source Serif 4', serif; font-size: 17px">
 </label>
-<button type="button" style="min-height: 48px; padding: 0 22px; border: none; background: #C8DE58; color: #17181B; font-family: Archivo, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; cursor: pointer">ABONE OL →</button>
+<button type="button" style="grid-column: span 2; min-height: 48px; padding: 0 12px; border: none; background: #C8DE58; color: #17181B; font-family: Archivo, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; cursor: pointer">ABONE OL →</button>
 </div>
 </form>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
