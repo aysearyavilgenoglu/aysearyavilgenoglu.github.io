@@ -13,7 +13,10 @@ img{max-width:100%}a{color:inherit}button{font:inherit}:focus-visible{outline:2p
 [style*="font-size: clamp(64px"]{font-size:clamp(40px,12vw,64px)!important}
 [style*="position: absolute; left: 22%"]{max-width:78%;white-space:normal!important}
 h1,h2{overflow-wrap:break-word}
-[style*="font-size: 170px"]{font-size:clamp(90px,34vw,170px)!important}}
+[style*="font-size: 170px"]{font-size:clamp(90px,34vw,170px)!important}
+[style*="repeat(6, 1fr)"]{grid-template-columns:repeat(3,1fr)!important;gap:14px!important}
+[style*="repeat(6, minmax"]{grid-template-columns:repeat(2,1fr)!important;column-gap:10px!important}
+[style*="repeat(12, minmax"],[style*="repeat(8, minmax"]{display:flex!important;flex-direction:column;align-items:stretch!important}}
 html,body{overflow-x:clip}</style>
 
 
@@ -52,12 +55,12 @@ a{color:#17181B}a:hover{color:#3552D0}
 <div style="background: #0F1012; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace">
 <section style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px); padding-top: 48px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 22px; border-bottom: 1px solid #2C2E34">
 <a href="design.html" style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; color: #9A9FA8; text-decoration: none">~/aav/design/<span style="color: #C8DE58">code-play</span> $ ls</a>
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
-<div style="position: relative; font-size: clamp(64px, 10vw, 168px); padding-bottom: 0.2em">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 24px; align-items: end">
+<div style="grid-column: 1 / -1; grid-row: 1; justify-self: start; position: relative; font-size: clamp(64px, 10vw, 168px); padding-bottom: 0.2em">
 <h1 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 62%; font-size: 1em; line-height: 0.84; color: #C8DE58">CODE + PLAY<span class="cursor" style="display: inline-block; width: 0.32em; height: 0.72em; margin-left: 0.08em; background: #C8DE58; vertical-align: baseline"></span></h1>
 <span style="position: absolute; left: 24%; bottom: 0; font-family: Fraunces, serif; font-style: italic; font-size: 0.32em; color: #F06CFA; white-space: nowrap">digital experiments</span>
 </div>
-<div style="display: flex; flex-direction: column; gap: 8px; max-width: 460px; font-size: 15px; line-height: 1.7">
+<div style="grid-column: 8 / span 5; grid-row: 1; align-self: start; padding-top: 0.6em; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.7">
 <span style="color: #9A9FA8">// small experiments in code, play and interaction</span>
 <span style="color: #9A9FA8">// coursework + independent sketches, redesigned v2</span>
 <span><span style="color: #C8DE58">const</span> sketches = <span style="color: #9DAEFF">12</span>; <span style="color: #C8DE58">const</span> stack = [<span style="color: #9DAEFF">"html"</span>, <span style="color: #9DAEFF">"css"</span>, <span style="color: #9DAEFF">"js"</span>];</span>
@@ -135,9 +138,9 @@ a{color:#17181B}a:hover{color:#3552D0}
 
 <section style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px); padding-top: 8px; padding-bottom: 56px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 20px 0; border-top: 1px solid #2C2E34"><span style="font-size: 13px; letter-spacing: 0.16em; color: #9A9FA8">$ ls -la sketches/</span><span style="font-size: 13px; color: #9A9FA8">12 items</span></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 32px; column-gap: 32px">
 
-<button type="button" onclick="location.href='code.html#ls'" style="display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
+<button type="button" onclick="location.href='code.html#ls'" style="grid-column: span 4; display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
 <span style="display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #2C2E34"><span style="width: 10px; height: 10px; border-radius: 50%; background: #F06CFA"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #C8DE58"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #9DAEFF"></span></span>
 <img src="assets/aav/4bc07b6d08a0.jpg" alt="pulse-space/index.html thumbnail" style="width: 100%; height: 170px; object-fit: cover; display: block">
 
@@ -154,7 +157,7 @@ a{color:#17181B}a:hover{color:#3552D0}
 <span style="padding: 12px; display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>pulse-space/index.html</span><span style="color: #9A9FA8">01</span></span>
 </button>
 
-<button type="button" onclick="location.href='code-01.html#ls'" style="display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
+<button type="button" onclick="location.href='code-01.html#ls'" style="grid-column: span 4; display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
 <span style="display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #2C2E34"><span style="width: 10px; height: 10px; border-radius: 50%; background: #F06CFA"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #C8DE58"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #9DAEFF"></span></span>
 
 <img src="assets/aav/64434a7a6682.jpg" alt="ask-the-building/building.js thumbnail" style="width: 100%; height: 170px; object-fit: cover; display: block">
@@ -171,7 +174,7 @@ a{color:#17181B}a:hover{color:#3552D0}
 <span style="padding: 12px; display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>ask-the-building/building.js</span><span style="color: #9A9FA8">02</span></span>
 </button>
 
-<button type="button" onclick="location.href='code-02.html#ls'" style="display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
+<button type="button" onclick="location.href='code-02.html#ls'" style="grid-column: span 4; display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
 <span style="display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #2C2E34"><span style="width: 10px; height: 10px; border-radius: 50%; background: #F06CFA"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #C8DE58"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #9DAEFF"></span></span>
 
 
@@ -188,7 +191,7 @@ a{color:#17181B}a:hover{color:#3552D0}
 <span style="padding: 12px; display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>cosmic-laundry/sketch.js</span><span style="color: #9A9FA8">03</span></span>
 </button>
 
-<button type="button" onclick="location.href='code-03.html#ls'" style="display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
+<button type="button" onclick="location.href='code-03.html#ls'" style="grid-column: span 4; display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
 <span style="display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #2C2E34"><span style="width: 10px; height: 10px; border-radius: 50%; background: #F06CFA"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #C8DE58"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #9DAEFF"></span></span>
 
 
@@ -205,7 +208,7 @@ a{color:#17181B}a:hover{color:#3552D0}
 <span style="padding: 12px; display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>neon-ball-garden/Ball.js</span><span style="color: #9A9FA8">04</span></span>
 </button>
 
-<button type="button" onclick="location.href='code-04.html#ls'" style="display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
+<button type="button" onclick="location.href='code-04.html#ls'" style="grid-column: span 4; display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
 <span style="display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #2C2E34"><span style="width: 10px; height: 10px; border-radius: 50%; background: #F06CFA"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #C8DE58"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #9DAEFF"></span></span>
 
 
@@ -222,7 +225,7 @@ a{color:#17181B}a:hover{color:#3552D0}
 <span style="padding: 12px; display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>window-city/sketch.js</span><span style="color: #9A9FA8">05</span></span>
 </button>
 
-<button type="button" onclick="location.href='code-05.html#ls'" style="display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
+<button type="button" onclick="location.href='code-05.html#ls'" style="grid-column: span 4; display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
 <span style="display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #2C2E34"><span style="width: 10px; height: 10px; border-radius: 50%; background: #F06CFA"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #C8DE58"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #9DAEFF"></span></span>
 
 
@@ -239,7 +242,7 @@ a{color:#17181B}a:hover{color:#3552D0}
 <span style="padding: 12px; display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>dance-floor/sketch.js</span><span style="color: #9A9FA8">06</span></span>
 </button>
 
-<button type="button" onclick="location.href='code-06.html#ls'" style="display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #C8DE58; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
+<button type="button" onclick="location.href='code-06.html#ls'" style="grid-column: span 4; display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #C8DE58; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
 <span style="display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #2C2E34"><span style="width: 10px; height: 10px; border-radius: 50%; background: #F06CFA"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #C8DE58"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #9DAEFF"></span></span>
 
 
@@ -256,7 +259,7 @@ a{color:#17181B}a:hover{color:#3552D0}
 <span style="padding: 12px; display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>drawing-studio/sketch.js</span><span style="color: #9A9FA8">07</span></span>
 </button>
 
-<button type="button" onclick="location.href='code-07.html#ls'" style="display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
+<button type="button" onclick="location.href='code-07.html#ls'" style="grid-column: span 4; display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
 <span style="display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #2C2E34"><span style="width: 10px; height: 10px; border-radius: 50%; background: #F06CFA"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #C8DE58"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #9DAEFF"></span></span>
 
 
@@ -273,7 +276,7 @@ a{color:#17181B}a:hover{color:#3552D0}
 <span style="padding: 12px; display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>ball-constellations/sketch.js</span><span style="color: #9A9FA8">08</span></span>
 </button>
 
-<button type="button" onclick="location.href='code-08.html#ls'" style="display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
+<button type="button" onclick="location.href='code-08.html#ls'" style="grid-column: span 4; display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
 <span style="display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #2C2E34"><span style="width: 10px; height: 10px; border-radius: 50%; background: #F06CFA"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #C8DE58"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #9DAEFF"></span></span>
 
 
@@ -290,7 +293,7 @@ a{color:#17181B}a:hover{color:#3552D0}
 <span style="padding: 12px; display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>make-arya-laugh/sketch.js</span><span style="color: #9A9FA8">09</span></span>
 </button>
 
-<button type="button" onclick="location.href='code-09.html#ls'" style="display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
+<button type="button" onclick="location.href='code-09.html#ls'" style="grid-column: span 4; display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
 <span style="display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #2C2E34"><span style="width: 10px; height: 10px; border-radius: 50%; background: #F06CFA"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #C8DE58"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #9DAEFF"></span></span>
 
 
@@ -307,7 +310,7 @@ a{color:#17181B}a:hover{color:#3552D0}
 <span style="padding: 12px; display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>balls/sketch.js</span><span style="color: #9A9FA8">10</span></span>
 </button>
 
-<button type="button" onclick="location.href='code-10.html#ls'" style="display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
+<button type="button" onclick="location.href='code-10.html#ls'" style="grid-column: span 4; display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
 <span style="display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #2C2E34"><span style="width: 10px; height: 10px; border-radius: 50%; background: #F06CFA"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #C8DE58"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #9DAEFF"></span></span>
 
 
@@ -324,7 +327,7 @@ a{color:#17181B}a:hover{color:#3552D0}
 <span style="padding: 12px; display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>make-the-ball-yours/sketch.js</span><span style="color: #9A9FA8">11</span></span>
 </button>
 
-<button type="button" onclick="location.href='code-11.html#ls'" style="display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
+<button type="button" onclick="location.href='code-11.html#ls'" style="grid-column: span 4; display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid #2C2E34; background: #17181B; color: #E9E7E1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: left; cursor: pointer">
 <span style="display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #2C2E34"><span style="width: 10px; height: 10px; border-radius: 50%; background: #F06CFA"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #C8DE58"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #9DAEFF"></span></span>
 
 

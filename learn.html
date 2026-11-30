@@ -13,7 +13,10 @@ img{max-width:100%}a{color:inherit}button{font:inherit}:focus-visible{outline:2p
 [style*="font-size: clamp(64px"]{font-size:clamp(40px,12vw,64px)!important}
 [style*="position: absolute; left: 22%"]{max-width:78%;white-space:normal!important}
 h1,h2{overflow-wrap:break-word}
-[style*="font-size: 170px"]{font-size:clamp(90px,34vw,170px)!important}}
+[style*="font-size: 170px"]{font-size:clamp(90px,34vw,170px)!important}
+[style*="repeat(6, 1fr)"]{grid-template-columns:repeat(3,1fr)!important;gap:14px!important}
+[style*="repeat(6, minmax"]{grid-template-columns:repeat(2,1fr)!important;column-gap:10px!important}
+[style*="repeat(12, minmax"],[style*="repeat(8, minmax"]{display:flex!important;flex-direction:column;align-items:stretch!important}}
 html,body{overflow-x:clip}</style>
 
 
@@ -48,42 +51,42 @@ a{color:#17181B}a:hover{color:#3552D0}
 </div>
 
 <section style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px); border-bottom: 1px solid #17181B; ">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 56px 0 40px">
-<div style="position: relative; display: inline-block; padding-bottom: 0.25em; font-size: clamp(72px, 11vw, 176px)">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 24px; align-items: end; padding: 56px 0 40px">
+<div style="grid-column: 1 / -1; justify-self: start; position: relative; display: inline-block; padding-bottom: 0.25em; font-size: clamp(72px, 11vw, 176px)">
 <h1 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 62%; font-size: 1em; line-height: 0.84; letter-spacing: -0.005em; color: #3552D0">ARCHITECTURE HISTORY</h1>
 <span style="position: absolute; left: 22%; bottom: 0; font-family: Fraunces, serif; font-style: italic; font-weight: 500; font-size: 0.36em; white-space: nowrap; color: #17181B">told as stories</span>
 </div>
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 420px">
+<div style="grid-column: 7 / span 5; align-self: start; padding-top: 0.6em; display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-size: 20px; line-height: 1.55; color: #5E5D59; ">The series you watch on Instagram, taught properly: long-form lectures and hands-on workshops.</p>
 <span><a href="#waitlist" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: #3552D0; color: #FFFFFF; font-family: Archivo, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-decoration: none">JOIN THE WAITLIST →</a></span>
 </div>
 </div>
 </section>
 <section style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px); border-bottom: 1px solid #17181B; ">
-<div style="display: flex; flex-wrap: wrap; gap: 0; padding: 0">
-<div style="flex: 1 1 300px; padding: 36px 32px 36px 0; border-right: 1px solid #17181B; display: flex; flex-direction: column; gap: 10px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.2em; color: #17181B; ">LECTURE SERIES</span><h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 800; font-size: 36px; line-height: 1.05">[Series title]</h2><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5E5D59; ">[Online / in person] · [N] sessions · [LANGUAGE]</p></div>
-<div style="flex: 1 1 200px; padding: 36px 32px; border-right: 1px solid #17181B; display: flex; flex-direction: column; gap: 10px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.2em; color: #17181B; ">STARTS</span><span style="font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 75%; font-size: 48px">[DATE]</span></div>
-<div style="flex: 1 1 200px; padding: 36px 32px; border-right: 1px solid #17181B; display: flex; flex-direction: column; gap: 10px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.2em; color: #17181B; ">PRICE</span><span style="font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 75%; font-size: 48px">[PRICE]</span></div>
-<div style="flex: 1 1 220px; padding: 36px 0 36px 32px; display: flex; flex-direction: column; gap: 12px; justify-content: center"><a href="#" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: #3552D0; color: #FFFFFF; font-family: Archivo, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-decoration: none">ENROL →</a><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5E5D59; ">[Seats left / early-bird note]</p></div>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; gap: 0; padding: 0">
+<div style="grid-column: span 3; padding: 36px 32px 36px 0; border-right: 1px solid #17181B; display: flex; flex-direction: column; gap: 10px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.2em; color: #17181B; ">LECTURE SERIES</span><h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 800; font-size: 36px; line-height: 1.05">[Series title]</h2><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #5E5D59; ">[Online / in person] · [N] sessions · [LANGUAGE]</p></div>
+<div style="grid-column: span 3; padding: 36px 32px; border-right: 1px solid #17181B; display: flex; flex-direction: column; gap: 10px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.2em; color: #17181B; ">STARTS</span><span style="font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 75%; font-size: 48px">[DATE]</span></div>
+<div style="grid-column: span 3; padding: 36px 32px; border-right: 1px solid #17181B; display: flex; flex-direction: column; gap: 10px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.2em; color: #17181B; ">PRICE</span><span style="font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 75%; font-size: 48px">[PRICE]</span></div>
+<div style="grid-column: span 3; padding: 36px 0 36px 32px; display: flex; flex-direction: column; gap: 12px; justify-content: center"><a href="#" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: #3552D0; color: #FFFFFF; font-family: Archivo, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-decoration: none">ENROL →</a><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5E5D59; ">[Seats left / early-bird note]</p></div>
 </div>
 </section>
 <section style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px); border-bottom: 1px solid #17181B; ">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding: 28px 0 20px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.2em; color: #17181B; ">MODULES · FROM THE FEED</span></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px 0; border-right: 1px solid #17181B"><div style="display: flex; flex-direction: column; gap: 10px; padding: 0 20px; border-left: 1px solid #17181B; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding: 28px 0 20px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.2em; color: #17181B; ">MODULES · FROM THE FEED</span></div><div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 32px; column-gap: 32px 0; border-right: 1px solid #17181B"><div style="grid-column: span 3; display: flex; flex-direction: column; gap: 10px; padding: 0 20px; border-left: 1px solid #17181B; min-width: 0">
 <img src="assets/aav/286505f62e40.jpg" alt="Mimari Drama cover" style="width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: top; display: block; border: 1px solid #17181B">
 <span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #3552D0">MODULE 01 · [PROPOSAL]</span>
 <span style="font-family: Fraunces, serif; font-weight: 800; font-size: 24px; line-height: 1.1">Mimari Drama</span>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #5E5D59; ">Mies van der Rohe, Louis Kahn and others</p>
-</div><div style="display: flex; flex-direction: column; gap: 10px; padding: 0 20px; border-left: 1px solid #17181B; min-width: 0">
+</div><div style="grid-column: span 3; display: flex; flex-direction: column; gap: 10px; padding: 0 20px; border-left: 1px solid #17181B; min-width: 0">
 <img src="assets/aav/f914b4e50845.jpg" alt="Tasarımın Divaları cover" style="width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: top; display: block; border: 1px solid #17181B">
 <span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #3552D0">MODULE 02 · [PROPOSAL]</span>
 <span style="font-family: Fraunces, serif; font-weight: 800; font-size: 24px; line-height: 1.1">Tasarımın Divaları</span>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #5E5D59; ">Perriand · Scott Brown · Reich · Mahony Griffin</p>
-</div><div style="display: flex; flex-direction: column; gap: 10px; padding: 0 20px; border-left: 1px solid #17181B; min-width: 0">
+</div><div style="grid-column: span 3; display: flex; flex-direction: column; gap: 10px; padding: 0 20px; border-left: 1px solid #17181B; min-width: 0">
 <img src="assets/aav/3ab1214c7d2e.jpg" alt="İstanbul&#x27;u Öğreniyorum cover" style="width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: top; display: block; border: 1px solid #17181B">
 <span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #3552D0">MODULE 03 · [PROPOSAL]</span>
 <span style="font-family: Fraunces, serif; font-weight: 800; font-size: 24px; line-height: 1.1">İstanbul'u Öğreniyorum</span>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #5E5D59; ">Waterside mansions, apartment blocks, streets</p>
-</div><div style="display: flex; flex-direction: column; gap: 10px; padding: 0 20px; border-left: 1px solid #17181B; min-width: 0">
+</div><div style="grid-column: span 3; display: flex; flex-direction: column; gap: 10px; padding: 0 20px; border-left: 1px solid #17181B; min-width: 0">
 <img src="assets/aav/912dd36112d6.jpg" alt="Mimarinin Sinematografiye Etkileri cover" style="width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: top; display: block; border: 1px solid #17181B">
 <span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #3552D0">MODULE 04 · [PROPOSAL]</span>
 <span style="font-family: Fraunces, serif; font-weight: 800; font-size: 24px; line-height: 1.1">Mimarinin Sinematografiye Etkileri</span>
