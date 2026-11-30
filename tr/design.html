@@ -13,7 +13,9 @@ img{max-width:100%}a{color:inherit}button{font:inherit}:focus-visible{outline:2p
 [style*="font-size: clamp(64px"]{font-size:clamp(40px,12vw,64px)!important}
 [style*="position: absolute; left: 22%"]{max-width:78%;white-space:normal!important}
 h1,h2{overflow-wrap:break-word}
-[style*="font-size: 170px"]{font-size:clamp(90px,34vw,170px)!important}}
+[style*="font-size: 170px"]{font-size:clamp(90px,34vw,170px)!important}
+[style*="repeat(6, 1fr)"]{grid-template-columns:repeat(3,1fr)!important;gap:14px!important}
+[style*="repeat(12, minmax"],[style*="repeat(8, minmax"]{display:flex!important;flex-direction:column;align-items:stretch!important}}
 html,body{overflow-x:clip}</style>
 
 
@@ -48,54 +50,54 @@ a{color:#17181B}a:hover{color:#3552D0}
 </div>
 
 <section style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px); border-bottom: 1px solid #17181B; ">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 56px 0 36px">
-<div style="position: relative; display: inline-block; padding-bottom: 0.25em; font-size: clamp(72px, 11vw, 176px)">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 24px; align-items: end; padding: 56px 0 36px">
+<div style="grid-column: 1 / span 9; justify-self: start; position: relative; display: inline-block; padding-bottom: 0.25em; font-size: clamp(72px, 11vw, 176px)">
 <h1 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 62%; font-size: 1em; line-height: 0.84; letter-spacing: -0.005em; color: #3552D0">TASARIM</h1>
 <span style="position: absolute; left: 22%; bottom: 0; font-family: Fraunces, serif; font-style: italic; font-weight: 500; font-size: 0.36em; white-space: nowrap; color: #17181B">seçili işler 2022—26</span>
 </div>
-<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #5E5D59; max-width: 420px">Mekânlar, imgeler ve etkileşimli denemelerden bir seçki.</p>
+<p style="grid-column: 10 / span 3; margin: 0; font-size: 18px; line-height: 1.5; color: #5E5D59">Mekânlar, imgeler ve etkileşimli denemelerden bir seçki.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 28px"><a href="#" style="padding: 8px 14px; background: #17181B; color: #F6F3EC; font-family: Archivo, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-decoration: none">HEPSİ</a><a href="#" style="padding: 8px 14px; border: 1.5px solid #17181B; font-family: Archivo, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-decoration: none">MEKÂNSAL DENEYİMLER</a><a href="#" style="padding: 8px 14px; border: 1.5px solid #17181B; font-family: Archivo, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-decoration: none">MİMARLIK</a><a href="#" style="padding: 8px 14px; border: 1.5px solid #17181B; font-family: Archivo, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-decoration: none">CODE + PLAY</a><a href="#" style="padding: 8px 14px; border: 1.5px solid #17181B; font-family: Archivo, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-decoration: none">İMGE ÜRETİMİ</a><a href="#" style="padding: 8px 14px; border: 1.5px solid #17181B; font-family: Archivo, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-decoration: none">GÖRSEL SİSTEMLER</a></div>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; padding-bottom: 28px"><div style="grid-column: 1 / span 9; display: flex; flex-wrap: wrap; gap: 10px"><a href="#" style="flex: 1 1 auto; text-align: center; padding: 10px 14px; background: #17181B; color: #F6F3EC; font-family: Archivo, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-decoration: none">HEPSİ</a><a href="#" style="flex: 1 1 auto; text-align: center; padding: 10px 14px; border: 1.5px solid #17181B; font-family: Archivo, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-decoration: none">MEKÂNSAL DENEYİMLER</a><a href="#" style="flex: 1 1 auto; text-align: center; padding: 10px 14px; border: 1.5px solid #17181B; font-family: Archivo, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-decoration: none">MİMARLIK</a><a href="#" style="flex: 1 1 auto; text-align: center; padding: 10px 14px; border: 1.5px solid #17181B; font-family: Archivo, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-decoration: none">CODE + PLAY</a><a href="#" style="flex: 1 1 auto; text-align: center; padding: 10px 14px; border: 1.5px solid #17181B; font-family: Archivo, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-decoration: none">İMGE ÜRETİMİ</a><a href="#" style="flex: 1 1 auto; text-align: center; padding: 10px 14px; border: 1.5px solid #17181B; font-family: Archivo, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-decoration: none">GÖRSEL SİSTEMLER</a></div></div>
 </section>
 <section style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px); border-bottom: 1px solid #17181B; ">
-<a href="thesis.html" style="display: flex; flex-wrap: wrap; gap: 32px; padding: 40px 0; text-decoration: none">
-<div style="flex: 3 1 560px"><img src="../assets/aav/0463b6533dec.jpg" alt="Mekânsal deneyimler kapağı" style="width: 100%; height: 460px; object-fit: cover; display: block; "></div>
-<div style="flex: 2 1 340px; display: flex; flex-direction: column; gap: 16px; justify-content: flex-end">
+<a href="thesis.html" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 24px; padding: 40px 0; text-decoration: none">
+<div style="grid-column: 1 / span 9"><img src="../assets/aav/0463b6533dec.jpg" alt="Mekânsal deneyimler kapağı" style="width: 100%; height: 460px; object-fit: cover; display: block; "></div>
+<div style="grid-column: 10 / span 3; display: flex; flex-direction: column; gap: 14px; justify-content: flex-end">
 <span style="display: flex; gap: 8px"><span style="display: inline-block; padding: 6px 10px; background: #C8DE58; color: #17181B; font-family: Archivo, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em">TEZ</span><span style="display: inline-block; padding: 6px 10px; border: 1.5px solid #3552D0; color: #3552D0; font-family: Archivo, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em">DEVAM EDİYOR</span></span>
 <span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">01 / MEKÂNSAL DENEYİMLER · XR · AR</span>
-<span style="font-family: Fraunces, serif; font-weight: 800; font-size: clamp(40px, 4.4vw, 68px); line-height: 1">Dolayımlı Bir Dünyada Mekânsal Deneyimler</span>
-<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #5E5D59; ">Dolayımlı bir dünyayı kim biçimlendirir: yazarı mı, içindeki kişi mi? D-AGRAM dolayımlı mekânları zaman, konum ve gerçeklik üzerinden haritalıyor ve faillini Göbekli Tepe'de altı tasarım sondasıyla sınıyor.</p>
+<span style="font-family: Fraunces, serif; font-weight: 800; font-size: clamp(32px, 3vw, 46px); line-height: 1.02">Dolayımlı Bir Dünyada Mekânsal Deneyimler</span>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #5E5D59; ">Dolayımlı bir dünyayı kim biçimlendirir: yazarı mı, içindeki kişi mi? D-AGRAM dolayımlı mekânları zaman, konum ve gerçeklik üzerinden haritalıyor ve faillini Göbekli Tepe'de altı tasarım sondasıyla sınıyor.</p>
 <span style="font-family: Fraunces, serif; font-style: italic; font-size: 22px">projeye gir →</span>
 </div>
 </a>
 </section>
 <section style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px);  ">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding: 28px 0 20px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.2em; color: #17181B; ">TÜM İŞLER</span></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px 0; border-right: 1px solid #17181B">
-<a href="thesis.html" style="display: flex; flex-direction: column; gap: 12px; padding: 0 20px 8px; border-left: 1px solid #17181B; text-decoration: none; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding: 28px 0 20px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.2em; color: #17181B; ">TÜM İŞLER</span></div><div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 40px">
+<a href="thesis.html" style="grid-column: span 3; display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid #17181B; text-decoration: none; min-width: 0">
 <img src="../assets/aav/18cb44215998.jpg" alt="Mimari projeler" style="width: 100%; height: 240px; object-fit: cover; display: block; ">
 <span style="font-family: Fraunces, serif; font-weight: 800; font-size: 26px; line-height: 1.1">Mimari Projeler</span>
 <span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">02 / MİMARLIK</span>
 <span style="font-size: 17px; line-height: 1.5; color: #5E5D59">Mekân, biçim + bellek. [VR / AR gezintiler yakında]</span>
 </a>
-<a href="code.html" style="display: flex; flex-direction: column; gap: 12px; padding: 0 20px 8px; border-left: 1px solid #17181B; text-decoration: none; min-width: 0">
+<a href="code.html" style="grid-column: span 3; display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid #17181B; text-decoration: none; min-width: 0">
 <img src="../assets/aav/be56b0b59f85.jpg" alt="Kod ve oyun" style="width: 100%; height: 240px; object-fit: cover; display: block; ">
 <span style="font-family: Fraunces, serif; font-weight: 800; font-size: 26px; line-height: 1.1">Code + Play</span>
 <span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">03 / DİJİTAL DENEMELER</span>
 <span style="font-size: 17px; line-height: 1.5; color: #5E5D59">Kod, oyun ve etkileşim üzerine küçük denemeler.</span>
 </a>
-<a href="thesis.html" style="display: flex; flex-direction: column; gap: 12px; padding: 0 20px 8px; border-left: 1px solid #17181B; text-decoration: none; min-width: 0">
+<a href="thesis.html" style="grid-column: span 3; display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid #17181B; text-decoration: none; min-width: 0">
 <img src="../assets/aav/7e7bf822d1fd.jpg" alt="İllüstrasyonlar" style="width: 100%; height: 240px; object-fit: cover; display: block; ">
 <span style="font-family: Fraunces, serif; font-weight: 800; font-size: 26px; line-height: 1.1">İllüstrasyonlar</span>
 <span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">04 / İMGE ÜRETİMİ</span>
 <span style="font-size: 17px; line-height: 1.5; color: #5E5D59">Çizim + görsel hikâyeler.</span>
 </a>
-<a href="thesis.html" style="display: flex; flex-direction: column; gap: 12px; padding: 0 20px 8px; border-left: 1px solid #17181B; text-decoration: none; min-width: 0">
+<a href="thesis.html" style="grid-column: span 3; display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid #17181B; text-decoration: none; min-width: 0">
 <img src="../assets/aav/c1e2de2ce3fe.jpg" alt="Görsel sistemler" style="width: 100%; height: 240px; object-fit: cover; display: block; ">
 <span style="font-family: Fraunces, serif; font-weight: 800; font-size: 26px; line-height: 1.1">Görsel Sistemler</span>
 <span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">05 / GÖRSEL SİSTEMLER</span>
 <span style="font-size: 17px; line-height: 1.5; color: #5E5D59">[Tek satırlık açıklama]</span>
 </a>
-<a href="thesis.html" style="display: flex; flex-direction: column; gap: 12px; padding: 0 20px 8px; border-left: 1px solid #17181B; text-decoration: none; min-width: 0">
+<a href="thesis.html" style="grid-column: span 3; display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid #17181B; text-decoration: none; min-width: 0">
 <img src="../assets/aav/8f8fd764edad.jpg" alt="Proje" style="width: 100%; height: 240px; object-fit: cover; display: block; ">
 <span style="font-family: Fraunces, serif; font-weight: 800; font-size: 26px; line-height: 1.1">[Proje adı]</span>
 <span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">06 / [KATEGORİ]</span>
