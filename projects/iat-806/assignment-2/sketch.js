@@ -89,14 +89,14 @@ function draw() {
 }
 
 function drawCameraBackground() {
-  background("#17172a");
+  background("#0B0C10");
   drawStars();
   image(silhouetteLayer, 0, 0, width, height);
 
   noFill();
-  stroke(230, 215, 255, 45);
+  stroke(44, 46, 52);
   strokeWeight(2);
-  rect(1, 1, width - 2, height - 2, 12);
+  rect(1, 1, width - 2, height - 2);
 }
 
 function drawStars() {
@@ -105,26 +105,51 @@ function drawStars() {
     const x = (i * 127 + 37) % width;
     const y = (i * 233 + 21) % height;
     const twinkle = 75 + 65 * sin(frameCount * 0.035 + i);
-    fill(255, 255, 255, twinkle);
-    circle(x, y, i % 7 === 0 ? 3 : 2);
+    fill(246, 243, 236, twinkle);
+    if (i % 11 === 0) drawSpark(x, y, 5, i % 2 ? "#F044FA" : "#7FA0FF");
+    else circle(x, y, i % 7 === 0 ? 3 : 2);
   }
+}
+
+// four-point spark, the AAV star
+function drawSpark(x, y, r, c) {
+  push();
+  noStroke();
+  fill(c);
+  beginShape();
+  for (let k = 0; k < 8; k++) {
+    const a = (k * PI) / 4 - HALF_PI;
+    const rr = k % 2 ? r * 0.22 : r;
+    vertex(x + cos(a) * rr, y + sin(a) * rr);
+  }
+  endShape(CLOSE);
+  pop();
 }
 
 function drawStartScreen() {
   drawHud();
-  fill(16, 17, 34, 205);
+  fill(11, 12, 16, 215);
   noStroke();
-  rect(width * 0.12, height * 0.34, width * 0.76, height * 0.38, 18);
+  rect(width * 0.1, height * 0.3, width * 0.8, height * 0.44);
+  stroke(44, 46, 52);
+  noFill();
+  rect(width * 0.1, height * 0.3, width * 0.8, height * 0.44);
+  noStroke();
   textAlign(CENTER, CENTER);
-  fill("#d5ff6e");
-  textSize(38);
-  text("COSMIC LAUNDRY", width / 2, height / 2 - 48);
-  fill("#f5f3ee");
-  textSize(17);
-  text("Catch 12 socks with your silhouette.", width / 2, height / 2);
-  fill("#c5c3d3");
-  textSize(14);
-  text("Move your whole body. Miss 3 and the laundry escapes!", width / 2, height / 2 + 30);
+  fill("#C8DE58");
+  textFont("Archivo Narrow");
+  textStyle(BOLD);
+  textSize(44);
+  text("COSMIC LAUNDRY", width / 2, height / 2 - 36);
+  textFont("JetBrains Mono");
+  textStyle(NORMAL);
+  fill("#F6F3EC");
+  textSize(13);
+  text("catch 12 socks with your silhouette", width / 2, height / 2 + 10);
+  fill("#9A9FA8");
+  textSize(11);
+  text("move your whole body · miss 3 and the laundry escapes", width / 2, height / 2 + 34);
+  drawSpark(width * 0.1 + 16, height * 0.3 + 16, 7, "#F044FA");
 }
 
 function startGame() {
@@ -202,9 +227,10 @@ function drawGame() {
 
   if (!segmentationResult) {
     noStroke();
-    fill(10, 11, 24, 190);
+    fill(11, 12, 16, 200);
     rect(0, height - 46, width, 46);
-    fill("#fff1a8");
+    fill("#C8DE58");
+    textFont("JetBrains Mono");
     textAlign(CENTER, CENTER);
     textSize(14);
     text("Finding your silhouette…", width / 2, height - 23);
@@ -218,20 +244,25 @@ function drawHud() {
       : GAME_DURATION;
 
   noStroke();
-  fill(20, 19, 39, 210);
+  fill(11, 12, 16, 220);
   rect(0, 0, width, 54);
+  stroke(44, 46, 52);
+  line(0, 54, width, 54);
+  noStroke();
 
+  textFont("JetBrains Mono");
+  textStyle(BOLD);
   textAlign(LEFT, CENTER);
-  fill("#d5ff6e");
-  textSize(18);
+  fill("#C8DE58");
+  textSize(14);
   text(`SOCKS  ${score}/${TARGET_SCORE}`, 20, 27);
 
   textAlign(CENTER, CENTER);
-  fill("#f5f3ee");
+  fill("#F6F3EC");
   text(`TIME  ${timeLeft}s`, width / 2, 27);
 
   textAlign(RIGHT, CENTER);
-  fill(misses >= MAX_MISSES - 1 ? "#ff8aa2" : "#c9a7ff");
+  fill(misses >= MAX_MISSES - 1 ? "#F044FA" : "#7FA0FF");
   text(`ESCAPED  ${misses}/${MAX_MISSES}`, width - 20, 27);
 }
 
@@ -249,20 +280,24 @@ function endGame(won) {
 }
 
 function drawEndScreen() {
-  fill(16, 17, 34, 205);
+  fill(11, 12, 16, 215);
   noStroke();
   rect(0, 0, width, height);
   textAlign(CENTER, CENTER);
-  fill(gameWon ? "#d5ff6e" : "#ff8aa2");
-  textSize(42);
+  fill(gameWon ? "#C8DE58" : "#F044FA");
+  textFont("Archivo Narrow");
+  textStyle(BOLD);
+  textSize(54);
   text(gameWon ? "LAUNDRY SAVED!" : "SOCKS IN SPACE!", width / 2, height / 2 - 28);
-  fill("#f5f3ee");
-  textSize(18);
+  fill("#F6F3EC");
+  textFont("JetBrains Mono");
+  textStyle(NORMAL);
+  textSize(14);
   text(`You caught ${score} cosmic socks.`, width / 2, height / 2 + 20);
 }
 
 function createSock(x, y) {
-  const sockColors = ["#ff88bd", "#9d8aff", "#63e6d2", "#ffc857", "#8bd5ff"];
+  const sockColors = ["#C8DE58", "#F044FA", "#7FA0FF", "#FF5A3C", "#5BD6C0"];   // AAV palette
   const tint = color(random(sockColors));
   const speed = random(1.7, 2.8) + score * 0.07;
   return new CosmicSock(x, y, speed, tint);
@@ -309,9 +344,9 @@ function updateBodyMask(mask) {
 
       bodyMap[row * MASK_COLUMNS + column] = 1;
       const outputIndex = 4 * (row * MASK_COLUMNS + column);
-      silhouetteLayer.pixels[outputIndex] = 123;
-      silhouetteLayer.pixels[outputIndex + 1] = 245;
-      silhouetteLayer.pixels[outputIndex + 2] = 220;
+      silhouetteLayer.pixels[outputIndex] = 53;      // AAV blue #3552D0
+      silhouetteLayer.pixels[outputIndex + 1] = 82;
+      silhouetteLayer.pixels[outputIndex + 2] = 208;
       silhouetteLayer.pixels[outputIndex + 3] = 220 - alpha;
     }
   }

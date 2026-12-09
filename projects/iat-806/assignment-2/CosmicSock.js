@@ -35,13 +35,13 @@ class CosmicSock {
 
     fill(255, 255, 255, 170);
     rect(-10, -19, 20, 6, 3);
-    fill(46, 34, 76, 130);
+    fill(11, 12, 16, 120);
     circle(-3, -8, 4);
     circle(5, 1, 3);
     circle(-2, 12, 3);
 
-    fill("#fff1a8");
-    circle(0, -28, 4);
+    fill("#F6F3EC");
+    circle(0, -28, 3);
     pop();
   }
 

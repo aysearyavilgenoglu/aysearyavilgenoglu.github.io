@@ -4,42 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PULSE / SPACE — VR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:ital,wght@1,500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  html, body { margin: 0; height: 100%; background: #000; color: #cfd3ff; font-family: system-ui, sans-serif; overflow: hidden; }
+  :root { --ink:#0B0C10; --paper:#F6F3EC; --blue:#3552D0; --lime:#C8DE58; --mag:#F044FA; --grey:#9A9FA8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--ink); color: var(--paper); overflow: hidden; font-family: 'JetBrains Mono', ui-monospace, monospace; }
   canvas { display: block; }
-  #ui { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
-        background: radial-gradient(circle at 50% 45%, #10132c 0%, #000 70%); text-align: center; padding: 24px; box-sizing: border-box; }
-  h1 { margin: 0; font-weight: 300; letter-spacing: .3em; font-size: 34px; color: #fff; }
-  .sub { opacity: .6; font-style: italic; margin-top: -8px; }
-  #live { font: 600 64px ui-monospace, monospace; color: #C8DE58; min-height: 72px; }
-  #status { font: 14px ui-monospace, monospace; opacity: .85; max-width: 640px; line-height: 1.5; }
-  .row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
-  button { font-size: 22px; padding: 18px 40px; border-radius: 999px; border: 1px solid #5B6CF0; background: #11132a; color: #fff; cursor: pointer; }
-  button.primary { background: #3552D0; border-color: #7FA0FF; font-size: 26px; }
-  button:disabled { opacity: .35; cursor: default; }
-  #help { font-size: 12px; opacity: .45; max-width: 640px; }
-  .warn { color: #FFB23C; }
-  button.vis { font-size: 16px; padding: 10px 20px; border-color: #2A3AA0; background: transparent; }
-  button.vis.on { background: #C8DE58; color: #0B0C10; border-color: #C8DE58; }
+  #ui { position: fixed; inset: 0; display: flex; padding: 24px; background: rgba(11,12,16,0.97); z-index: 10; overflow-y: auto; }
+  .card { margin: auto; width: min(980px, 100%); display: flex; flex-direction: column; gap: 22px; }
+  h1 { margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 62%; font-size: clamp(56px, 8vw, 116px); line-height: .85; color: var(--lime); position: relative; padding-bottom: .25em; }
+  h1 em { position: absolute; left: 22%; bottom: 0; font-family: Fraunces, serif; font-style: italic; font-weight: 500; font-size: .3em; color: var(--mag); white-space: nowrap; }
+  .tag { display: inline-block; align-self: flex-start; padding: 6px 10px; border: 1.5px solid var(--mag); color: var(--mag); font-size: 12px; letter-spacing: .14em; font-weight: 700; }
+  .lede { margin: 0; color: var(--grey); font-size: 14px; line-height: 1.7; max-width: 680px; }
+  .lede a { color: var(--lime); }
+  #live { display: flex; gap: 22px; align-items: flex-end; font-size: 12px; color: var(--grey); }
+  #live b { display: block; font-family: Archivo, sans-serif; font-stretch: 62%; font-weight: 900; font-size: 72px; line-height: .9; color: var(--paper); }
+  #status { font-size: 12px; line-height: 1.6; color: var(--grey); max-width: 640px; }
+  .step { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #2C2E34; padding-top: 16px; }
+  .step h2 { margin: 0; font-size: 13px; letter-spacing: .16em; font-weight: 700; color: var(--lime); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .opt { min-height: 48px; padding: 10px 16px; border: 1.5px solid #44464C; background: transparent; color: var(--paper); font: inherit; font-size: 14px; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 4px; }
+  .opt small { color: var(--grey); font-size: 11px; }
+  .opt.on { border-color: var(--lime); background: rgba(200,222,88,.08); }
+  .opt:focus-visible, .go:focus-visible { outline: 2px solid var(--mag); outline-offset: 2px; }
+  .go { min-height: 56px; padding: 0 28px; border: none; background: var(--lime); color: var(--ink); font: inherit; font-weight: 700; font-size: 16px; letter-spacing: .1em; cursor: pointer; }
+  .go:disabled { background: #2C2E34; color: var(--grey); cursor: default; }
+  #help { font-size: 11px; color: #6B6F78; line-height: 1.8; }
+  .warn { color: var(--mag); }
+  .back { color: var(--grey); font-size: 12px; text-decoration: none; }
+  .back:hover { color: var(--lime); }
 </style>
 <script type="importmap">{ "imports": { "three": "/vendor/three.module.min.js" } }</script>
 </head>
 <body>
-<div id="ui">
-  <h1>PULSE / SPACE</h1>
-  <div class="sub">a room that feels you back</div>
-  <div id="live">—</div>
-  <div id="status">connecting…</div>
-  <div class="row" id="visrow">
-    <button class="vis">Room</button><button class="vis">Flow</button><button class="vis">Pulse</button><button class="vis">Bloom</button><button class="vis">Thermal</button> &nbsp; <button class="vis" id="viewbtn">View: inside</button>
+<div id="ui"><div class="card">
+  <a class="back" href="../">← PULSE / SPACE · web prototype</a>
+  <h1>PULSE / SPACE<em>a room that feels you back</em></h1>
+  <span class="tag">VR VERSION · META QUEST 3</span>
+  <p class="lede">The visitor wears a chest strap and enters a dark room that answers their heartbeat with light and sound. Over three minutes the room closes in and lets go: arrive, rise, peak, breathe, then a mirror of your own heart curve. The heartbeat you hear is your own, played a little faster or slower. <a href="https://github.com/aysearyavilgenoglu/aysearyavilgenoglu.github.io/blob/main/projects/iat-806/final-project/vr/README.md" target="_blank" rel="noopener">notes + problems</a></p>
+  <div id="live"><div><b id="bpmnum">--</b>BPM</div><div id="status">connecting…</div></div>
+
+  <div class="step">
+    <h2>01 · SELECT VIS</h2>
+    <div class="row" id="visrow">
+      <button class="opt vis">Room<small>new · the room closes in and opens out</small></button>
+      <button class="opt vis">Flow<small>streams through and around you</small></button>
+      <button class="opt vis">Pulse<small>every beat opens a ring around you</small></button>
+      <button class="opt vis">Bloom<small>a cloud that gathers when calm</small></button>
+      <button class="opt vis">Thermal<small>a heat field all around you</small></button>
+      <button class="opt" id="viewbtn" style="border-style:dashed">View: inside</button>
+    </div>
   </div>
-  <div class="row">
-    <button id="vr" class="primary" disabled>Enter VR</button>
-    <button id="flat">Preview on this screen</button>
+
+  <div class="step">
+    <h2>02 · INITIATE</h2>
+    <div class="row">
+      <button id="vr" class="go" disabled>ENTER VR ▶</button>
+      <button id="flat" class="opt">Preview on this screen<small>drag to look · click to start</small></button>
+    </div>
+    <div id="help">IN VR — A / X next visual · B / Y previous (or thumbstick ←→) · thumbstick ↑↓ slower / faster · thumbstick click pause · right grip heart panel · left grip inside / screen · trigger (or pinch) start · after the end, trigger resets for the next visitor · double trigger cancels<br>
+    ON SCREEN — drag to look · click or Space start · 1–5 or ←→ visual · ↑↓ speed · P pause · K heart panel · V inside / screen · Esc menu<br>
+    URL — ?sim=1 no strap · ?short=1 quick test · ?fb=0 no tempo shift</div>
   </div>
-  <div id="help">In VR: A / X = next visual · B / Y = previous (or thumbstick ←→) · right grip = heart panel on/off · left grip = inside / screen view · thumbstick ↑↓ = slower / faster · thumbstick click = pause · trigger (or pinch) = start · after the end, trigger = reset for the next visitor · double trigger during a session = cancel.<br>
-  On screen: drag to look · click or Space = trigger · 1–5 or ←→ = visual · K = heart panel · V = inside / screen · ↑↓ = speed · P = pause. &nbsp; URL options: ?sim=1 (no strap) · ?short=1 (quick test) · ?fb=0 (no tempo shift)</div>
-</div>
+</div></div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -532,7 +560,7 @@ function setVis(i) {
   
   toastUntil = performance.now() + 1800;
   showToast(`${SLOT + 1} / 5  ·  ${VIS_NAMES[VIS]}`);
-  document.querySelectorAll('#visrow button.vis:not(#viewbtn)').forEach((b, k) => b.classList.toggle('on', k === SLOT));
+  document.querySelectorAll('#visrow button.vis').forEach((b, k) => b.classList.toggle('on', k === SLOT));
 }
 function showToast(text, ms = 1800) {
   const { g, c, tex } = toast.userData; g.clearRect(0, 0, c.width, c.height);
@@ -740,7 +768,7 @@ const Immersive = {
   },
 };
 let SCREEN = P.has('screen');
-function setScreen(on) { SCREEN = on; showToast(SCREEN ? 'SCREEN VIEW' : 'INSIDE VIEW'); document.getElementById('viewbtn').textContent = SCREEN ? 'View: screen' : 'View: inside'; }
+function setScreen(on) { SCREEN = on; showToast(SCREEN ? 'SCREEN VIEW' : 'INSIDE VIEW'); document.getElementById('viewbtn').innerHTML = SCREEN ? 'View: screen<small>the visuals on a curved projection screen</small>' : 'View: inside<small>the visuals all around you</small>'; }
 
 /* ---------------- SOUND ---------------- */
 const A = {
@@ -871,12 +899,12 @@ addEventListener('pointermove', e => {
 });
 
 /* ---------------- 2D UI ---------------- */
-const ui = document.getElementById('ui'), vrBtn = document.getElementById('vr'), statusEl = document.getElementById('status'), liveEl = document.getElementById('live');
+const ui = document.getElementById('ui'), vrBtn = document.getElementById('vr'), statusEl = document.getElementById('status'), liveEl = document.getElementById('bpmnum');
 let mode = 'menu';
 if (navigator.xr) {
-  navigator.xr.isSessionSupported('immersive-vr').then(ok => { vrBtn.disabled = !ok; if (!ok) vrBtn.textContent = 'VR not available here'; }).catch(() => {});
+  navigator.xr.isSessionSupported('immersive-vr').then(ok => { vrBtn.disabled = !ok; if (!ok) vrBtn.textContent = 'VR · OPEN ON A QUEST'; }).catch(() => {});
 } else {
-  vrBtn.textContent = 'VR not available here';
+  vrBtn.textContent = 'VR · OPEN ON A QUEST';
 }
 vrBtn.onclick = async () => {
   A.init();
@@ -889,7 +917,7 @@ addEventListener('keydown', e => { if (e.code === 'Escape' && mode === 'flat') {
 
 function updateStatus() {
   const raw = Heart.raw();
-  liveEl.textContent = raw ? Math.round(raw) + ' bpm' : '—';
+  liveEl.textContent = raw ? Math.round(raw) : '--';
   const bits = [];
   if (SIM) bits.push('<span class="warn">SIMULATED heart (?sim=1)</span>');
   else if (!Heart.ws) bits.push('<span class="warn">not connected to the PC server</span>');
@@ -900,7 +928,7 @@ function updateStatus() {
   statusEl.innerHTML = bits.join('<br>');
 }
 setInterval(updateStatus, 500); updateStatus();
-document.querySelectorAll('#visrow button.vis:not(#viewbtn)').forEach((b, k) => b.onclick = () => setVis(k));
+document.querySelectorAll('#visrow button.vis').forEach((b, k) => b.onclick = () => setVis(k));
 document.getElementById('viewbtn').onclick = () => setScreen(!SCREEN);
 
 /* ---------------- FRAME ---------------- */
