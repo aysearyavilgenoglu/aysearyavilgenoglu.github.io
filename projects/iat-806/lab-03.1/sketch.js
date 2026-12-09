@@ -5,14 +5,15 @@
 // ---------- ARRAYS ----------
 let buildings = []; // every building in the city
 let stars = []; // star positions for the night sky
+// AAV palette
 const COLORS = [
-  "#e8a87c",
-  "#c38d9e",
-  "#41b3a3",
-  "#e27d60",
-  "#85cdca",
-  "#f6d186",
-  "#a3a1c9",
+  "#3552D0",
+  "#7FA0FF",
+  "#C8DE58",
+  "#F044FA",
+  "#5BD6C0",
+  "#FF5A3C",
+  "#2A3AA0",
 ];
 const MOODS = ["happy", "laugh", "sleep", "wave"];
 
@@ -129,7 +130,7 @@ function fillCity() {
 function drawBuilding(b) {
   noStroke();
   if (night) {
-    fill(lerpColor(color(b.col), color(20, 20, 50), 0.6));
+    fill(lerpColor(color(b.col), color("#0B0C10"), 0.6));
   } else {
     fill(b.col);
   }
@@ -187,9 +188,9 @@ function drawWindow(b, win) {
   } else if (night && win.lightOn) {
     fill(255, 210, 110, 170); // night: some lights are on
   } else if (night) {
-    fill(35, 45, 80);
+    fill(11, 12, 16);
   } else {
-    fill(160, 200, 230);
+    fill("#F6F3EC");
   }
   if (round) {
     ellipse(x + win.w / 2, y + win.h / 2, win.w, win.h);
@@ -208,7 +209,7 @@ function drawWindow(b, win) {
 
   // curtains slide open on rectangle windows
   if (!round && win.t < 0.98) {
-    fill(night ? color(90, 60, 110) : color(230, 120, 140));
+    fill(night ? color("#2A3AA0") : color("#F044FA"));
     let cw = ((1 - win.t) * win.w) / 2;
     rect(x, y, cw, win.h);
     rect(x + win.w - cw, y, cw, win.h);
@@ -317,31 +318,31 @@ function findWindow(mx, my) {
 
 function drawSky() {
   if (night) {
-    background(20, 24, 55);
+    background("#0B0C10");
     noStroke();
-    fill(255);
+    fill("#F6F3EC");
     for (let s of stars) {
       circle(s.x, s.y, s.s);
     }
     // crescent moon: a circle with a sky-colored circle on top
-    fill(250, 240, 200);
+    fill("#C8DE58");
     circle(width - 100, 90, 60);
-    fill(20, 24, 55);
+    fill("#0B0C10");
     circle(width - 85, 80, 55);
   } else {
-    background(185, 222, 240);
+    background("#F6F3EC");
     noStroke();
-    fill(255, 215, 90);
+    fill("#FFB23C");
     circle(width - 100, 90, 70);
   }
 }
 
 function drawStreet() {
   noStroke();
-  fill(night ? 40 : 75);
+  fill(night ? color("#17181B") : color("#2C2E34"));
   rect(0, height - GROUND, width, GROUND);
   // road lines
-  stroke(240, 220, 120);
+  stroke("#C8DE58");
   strokeWeight(4);
   for (let x = 0; x < width; x += 60) {
     line(x, height - GROUND / 2, x + 30, height - GROUND / 2);
@@ -350,7 +351,7 @@ function drawStreet() {
 }
 
 function drawHelp() {
-  fill(night ? 255 : 30);
+  fill(night ? color("#F6F3EC") : color("#0B0C10"));
   noStroke();
   textSize(13);
   text(
