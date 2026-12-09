@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PULSE / SPACE — strap</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+         background: #0B0C10; color: #dfe3ff; font-family: system-ui, sans-serif; text-align: center; }
+  h1 { font-weight: 300; letter-spacing: .3em; margin: 0; }
+  #bpm { font: 700 120px ui-monospace, monospace; color: #C8DE58; min-height: 140px; }
+  #bpm.pulse { color: #F044FA; }
+  button { font-size: 24px; padding: 18px 44px; border-radius: 999px; border: 1px solid #7FA0FF; background: #3552D0; color: #fff; cursor: pointer; }
+  #log { font: 14px ui-monospace, monospace; opacity: .8; max-width: 640px; line-height: 1.6; }
+  .warn { color: #FFB23C; } .ok { color: #5BD6C0; }
+</style>
+</head>
+<body>
+  <h1>PULSE / SPACE · STRAP</h1>
+  <div id="bpm">—</div>
+  <button id="go">Connect strap</button>
+  <label style="opacity:.7"><input type="checkbox" id="all"> show all Bluetooth devices (if the strap is not in the list)</label>
+  <div id="log">Wet the electrodes, put the strap on, phone Bluetooth off.<br>Then press the button and choose <b>H6M …</b> in the list. Keep this window open.</div>
+<script>
+const log = (html) => document.getElementById('log').innerHTML = html;
+const bpmEl = document.getElementById('bpm');
+let ws = null, device = null, rrHist = [];
+
+function openWS() {
+  ws = new WebSocket('ws://' + location.host + '/ws?role=strap');
+  ws.onclose = () => setTimeout(openWS, 1500);
+  ws.onerror = () => ws.close();
+}
+openWS();
+
+function onHR(e) {
+  const v = e.target.value, flags = v.getUint8(0);
+  let i = 1; const hr = (flags & 1) ? v.getUint16(i, true) : v.getUint8(i); i += (flags & 1) ? 2 : 1;
+  if (flags & 8) i += 2;
+  const rr = [];
+  if (flags & 16) for (; i + 1 < v.byteLength; i += 2) rr.push(Math.round(v.getUint16(i, true) / 1024 * 10000) / 10);
+  rr.forEach(r => { rrHist.push(r); if (rrHist.length > 20) rrHist.shift(); });
+  let hrv = null;
+  if (rrHist.length >= 3) { let s = 0; for (let k = 1; k < rrHist.length; k++) s += (rrHist[k] - rrHist[k - 1]) ** 2; hrv = Math.round(Math.sqrt(s / (rrHist.length - 1)) * 10) / 10; }
+  if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'hr', hr, rr, hrv }));
+  bpmEl.textContent = hr || '—'; bpmEl.classList.add('pulse'); setTimeout(() => bpmEl.classList.remove('pulse'), 150);
+  log(`<span class="ok">Connected to ${device?.name || 'strap'} · sending to the headset</span>` + (ws?.readyState === 1 ? '' : '<br><span class="warn">server not reachable — is the VR server window open?</span>'));
+}
+
+async function connect() {
+  const server = await device.gatt.connect();
+  const ch = await (await server.getPrimaryService('heart_rate')).getCharacteristic('heart_rate_measurement');
+  ch.addEventListener('characteristicvaluechanged', onHR);
+  await ch.startNotifications();
+  log('<span class="ok">Connected. Waiting for the first beat…</span>');
+}
+
+document.getElementById('go').onclick = async () => {
+  if (!navigator.bluetooth) { log('<span class="warn">This browser has no Web Bluetooth. Open this page in Microsoft Edge or Google Chrome.</span>'); return; }
+  try {
+    const all = document.getElementById('all').checked;
+    device = await navigator.bluetooth.requestDevice(all
+      ? { acceptAllDevices: true, optionalServices: ['heart_rate'] }
+      : { filters: [{ services: ['heart_rate'] }, { namePrefix: 'H6' }, { namePrefix: 'COOSPO' }], optionalServices: ['heart_rate'] });
+    device.addEventListener('gattserverdisconnected', async () => {
+      log('<span class="warn">Strap disconnected — reconnecting…</span>'); bpmEl.textContent = '—';
+      for (let k = 0; k < 30; k++) { try { await connect(); return; } catch (_) { await new Promise(r => setTimeout(r, 2000)); } }
+      log('<span class="warn">Could not reconnect. Press the button again.</span>');
+    });
+    await connect();
+  } catch (err) {
+    log('<span class="warn">' + err.message + '</span><br>Strap on and electrodes wet? Phone Bluetooth off? Python bridge window closed?');
+  }
+};
+</script>
+</body>
+</html>
