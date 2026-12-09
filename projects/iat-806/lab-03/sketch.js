@@ -11,7 +11,7 @@ async function setup() {
   createCanvas(800, 600).parent("sketch-holder");
   imageMode(CENTER);
   frameRate(8);
-  backgroundColor = color("#F6F3EC"); // AAV paper
+  backgroundColor = color("#F4BEF0"); // soft AAV pink
 
   for (let i = 0; i < NUM_FRAMES; i++) {
     frames.push(await loadImage(new URL(`images/laugh${i}.png`, assetsUrl).href));
@@ -40,5 +40,5 @@ function mousePressed() {
   laughSound.play();
   currentFrame = -1;
   animationPlaying = true;
-  backgroundColor = color(random(["#F6F3EC", "#C8DE58", "#7FA0FF", "#F044FA"])); // a new AAV colour on every laugh
+  backgroundColor = color(random(["#F4BEF0", "#F3A4F2", "#F6F3EC", "#E8EDC0", "#D2DAF2"])); // a new soft AAV colour on every laugh, mostly pink
 }

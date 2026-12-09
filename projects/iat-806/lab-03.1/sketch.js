@@ -5,15 +5,15 @@
 // ---------- ARRAYS ----------
 let buildings = []; // every building in the city
 let stars = []; // star positions for the night sky
-// AAV palette
+// soft AAV palette (each colour mixed with paper)
 const COLORS = [
-  "#3552D0",
-  "#7FA0FF",
-  "#C8DE58",
-  "#F044FA",
-  "#5BD6C0",
-  "#FF5A3C",
-  "#2A3AA0",
+  "#9FABDF",
+  "#C0CEF5",
+  "#E1EAA9",
+  "#F3A4F2",
+  "#B0E6D8",
+  "#FAAE9D",
+  "#BCC3E4",
 ];
 const MOODS = ["happy", "laugh", "sleep", "wave"];
 
@@ -209,7 +209,7 @@ function drawWindow(b, win) {
 
   // curtains slide open on rectangle windows
   if (!round && win.t < 0.98) {
-    fill(night ? color("#2A3AA0") : color("#F044FA"));
+    fill(night ? color("#9AA0CA") : color("#F4BEF0"));
     let cw = ((1 - win.t) * win.w) / 2;
     rect(x, y, cw, win.h);
     rect(x + win.w - cw, y, cw, win.h);
@@ -325,14 +325,14 @@ function drawSky() {
       circle(s.x, s.y, s.s);
     }
     // crescent moon: a circle with a sky-colored circle on top
-    fill("#C8DE58");
+    fill("#E8EDC0");
     circle(width - 100, 90, 60);
     fill("#0B0C10");
     circle(width - 85, 80, 55);
   } else {
     background("#F6F3EC");
     noStroke();
-    fill("#FFB23C");
+    fill("#FAAE9D");
     circle(width - 100, 90, 70);
   }
 }
@@ -342,7 +342,7 @@ function drawStreet() {
   fill(night ? color("#17181B") : color("#2C2E34"));
   rect(0, height - GROUND, width, GROUND);
   // road lines
-  stroke("#C8DE58");
+  stroke("#E1EAA9");
   strokeWeight(4);
   for (let x = 0; x < width; x += 60) {
     line(x, height - GROUND / 2, x + 30, height - GROUND / 2);
