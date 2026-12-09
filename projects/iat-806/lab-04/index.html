@@ -1,75 +1,51 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Lab 04 - The Dance Floor | Ayse Arya Vilgenoglu</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-      crossorigin="anonymous"
-    />
-    <style>
-      body {
-        margin: 0;
-        background: #f5f7fb;
-        color: #111827;
-        font-family: "Segoe UI", sans-serif;
-      }
-
-      .page-shell {
-        max-width: 1040px;
-        margin: 0 auto;
-        padding: 32px 20px 60px;
-      }
-
-      .assignment-card {
-        padding: 28px;
-        background: #fff;
-        border: 1px solid #e5e7eb;
-        border-radius: 18px;
-        box-shadow: 0 16px 35px rgba(15, 23, 42, 0.08);
-      }
-
-      #sketch-holder {
-        display: flex;
-        justify-content: center;
-        margin-top: 24px;
-      }
-
-      canvas {
-        display: block;
-        max-width: 100%;
-        height: auto !important;
-        border-radius: 12px;
-      }
-
-      @media (max-width: 600px) {
-        .assignment-card {
-          padding: 20px 14px;
-        }
-      }
-    </style>
-      <link rel="stylesheet" href="../aav-lab.css" />
-  </head>
-  <body>
-    <main class="page-shell">
-      <a href="../../../iat806.html" class="btn btn-outline-primary btn-sm mb-3"
-        >← Back to IAT806</a
-      >
-      <section class="assignment-card">
-        <p class="mb-2 text-uppercase fw-bold text-primary">Lab 04</p>
-        <h1 class="h2 mb-2">Lab 04 - The Dance Floor</h1>
-        <p class="mb-0">
-          Move your mouse across the floor to change how quickly the dancers
-          move. The checkerboard alternates between a dance and a jump animation.
-        </p>
-        <div id="sketch-holder"></div>
-      </section>
-    </main>
-
-    <script src="https://cdn.jsdelivr.net/npm/p5@2.3.3/lib/p5.min.js"></script>
-    <script src="sketch.js"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE DANCE FLOOR — a grid of different dancers · Arya Vilgenoğlu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:ital,wght@1,500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0B0C10; --paper:#F6F3EC; --lime:#C8DE58; --mag:#F044FA; --grey:#9A9FA8; --line:#2C2E34; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ink); color: var(--paper); font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  main { width: min(100% - 48px, 980px); margin: 0 auto; padding: 32px 0 72px; display: flex; flex-direction: column; gap: 26px; }
+  nav { display: flex; flex-wrap: wrap; gap: 22px; font-size: 12px; }
+  nav a { color: var(--grey); text-decoration: none; }
+  nav a:hover { color: var(--lime); }
+  h1 { margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 62%; font-size: clamp(64px, 11vw, 150px); line-height: .85; color: var(--lime); position: relative; padding-bottom: .26em; }
+  h1 em { position: absolute; left: 26%; bottom: 0; font-family: Fraunces, serif; font-style: italic; font-weight: 500; font-size: .28em; color: var(--mag); white-space: nowrap; }
+  .tag { align-self: flex-start; padding: 6px 10px; border: 1.5px solid var(--mag); color: var(--mag); font-size: 12px; letter-spacing: .14em; font-weight: 700; }
+  .lede { margin: 0; max-width: 680px; color: var(--grey); font-size: 14px; line-height: 1.7; }
+  .lede b { color: var(--paper); }
+  .step { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .step h2 { margin: 0; font-size: 13px; letter-spacing: .16em; font-weight: 700; color: var(--lime); }
+  #sketch-holder { width: 100%; border: 1px solid var(--line); overflow: hidden; }
+  canvas { display: block; width: 100% !important; height: auto !important; }
+  .keys { font-size: 12px; color: #6B6F78; margin: 0; }
+  .keys kbd { padding: 2px 6px; border: 1px solid #44464C; color: var(--paper); font-family: inherit; }
+  .camera-status { margin: 0; font-size: 12px; color: var(--grey); }
+  .camera-note { margin: 0; font-size: 11px; color: #6B6F78; }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Lab links">
+    <a href="../../../code.html">← Code + Play</a>
+    <a href="../">IAT 806</a>
+    <a href="https://github.com/aysearyavilgenoglu/aysearyavilgenoglu.github.io/tree/main/projects/iat-806/lab-04" target="_blank" rel="noreferrer">&lt;/&gt; source ↗</a>
+  </nav>
+  <h1>THE DANCE FLOOR<em>a grid of different dancers</em></h1>
+  <span class="tag">LAB 04 · A GRID OF DIFFERENT DANCERS</span>
+  <p class="lede">Sixty-four dancers on a checkerboard floor. Every cell has its own colour and its own tempo. One half dances and the other half jumps. <b>Move the mouse</b> across the floor: dancers near it speed up, dancers far away slow down.</p>
+  <section class="step">
+    <h2>01 · PLAY</h2>
+    <div id="sketch-holder"></div>
+    <p class="keys"><kbd>mouse</kbd> move closer to speed the dancers up</p>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/p5@2.3.3/lib/p5.min.js"></script>
+<script src="sketch.js"></script>
+</body>
 </html>

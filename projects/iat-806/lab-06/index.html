@@ -1,114 +1,55 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Lab 06 - Neon Ball Garden | Ayse Arya Vilgenoglu</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-      crossorigin="anonymous"
-    />
-    <style>
-      body {
-        margin: 0;
-        background: #080b18;
-        color: #eef2ff;
-        font-family: "Segoe UI", sans-serif;
-      }
-
-      .page-shell {
-        max-width: 1040px;
-        margin: 0 auto;
-        padding: 32px 20px 60px;
-      }
-
-      .canvas-wrap {
-        padding: 24px;
-        overflow: hidden;
-        background: linear-gradient(145deg, #121a35, #101324 68%);
-        border: 1px solid rgba(133, 166, 255, 0.2);
-        border-radius: 20px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-      }
-
-      .eyebrow {
-        color: #8ea8ff;
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-
-      .intro {
-        max-width: 680px;
-        color: #b6bfd9;
-      }
-
-      #sketch-holder {
-        display: flex;
-        justify-content: center;
-        margin-top: 20px;
-      }
-
-      canvas {
-        display: block;
-        max-width: 100%;
-        height: auto !important;
-        border: 1px solid rgba(147, 168, 255, 0.16);
-        border-radius: 14px;
-      }
-
-      .hint {
-        margin: 14px 0 0;
-        color: #8792b2;
-        font-size: 0.9rem;
-        text-align: center;
-      }
-
-      .camera-status {
-        margin: 12px 0 0;
-        color: #b6bfd9;
-        font-size: 0.85rem;
-        text-align: center;
-      }
-
-      .camera-note {
-        margin: 6px 0 0;
-        color: #8792b2;
-        font-size: 0.78rem;
-        text-align: center;
-      }
-    </style>
-  </head>
-  <body>
-    <main class="page-shell">
-      <a href="../../../iat806.html" class="btn btn-outline-light btn-sm mb-3"
-        >← Back to IAT806</a
-      >
-      <section class="canvas-wrap">
-        <p class="eyebrow mb-2">Lab 06 · Ball class + body segmentation</p>
-        <h1 class="h2 mb-2">Neon Ball Garden</h1>
-        <p class="intro mb-3">
-          A little universe of glowing balls that react when you click them or
-          move behind them.
-        </p>
-        <div id="sketch-holder"></div>
-        <p class="hint">Click a ball or let a ball cross your silhouette.</p>
-        <p class="camera-status" id="camera-status" role="status" aria-live="polite">
-          Preparing the camera…
-        </p>
-        <p class="camera-note">
-          Camera access requires localhost or an HTTPS page. The webcam preview
-          is hidden.
-        </p>
-      </section>
-    </main>
-
-    <script src="https://cdn.jsdelivr.net/npm/p5@2.3.3/lib/p5.min.js"></script>
-    <script src="https://unpkg.com/ml5@1/dist/ml5.min.js"></script>
-    <script src="Ball.js"></script>
-    <script src="sketch.js"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEON BALL GARDEN — a ball class from scratch · Arya Vilgenoğlu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:ital,wght@1,500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0B0C10; --paper:#F6F3EC; --lime:#C8DE58; --mag:#F044FA; --grey:#9A9FA8; --line:#2C2E34; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ink); color: var(--paper); font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  main { width: min(100% - 48px, 980px); margin: 0 auto; padding: 32px 0 72px; display: flex; flex-direction: column; gap: 26px; }
+  nav { display: flex; flex-wrap: wrap; gap: 22px; font-size: 12px; }
+  nav a { color: var(--grey); text-decoration: none; }
+  nav a:hover { color: var(--lime); }
+  h1 { margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 62%; font-size: clamp(64px, 11vw, 150px); line-height: .85; color: var(--lime); position: relative; padding-bottom: .26em; }
+  h1 em { position: absolute; left: 30%; bottom: 0; font-family: Fraunces, serif; font-style: italic; font-weight: 500; font-size: .28em; color: var(--mag); white-space: nowrap; }
+  .tag { align-self: flex-start; padding: 6px 10px; border: 1.5px solid var(--mag); color: var(--mag); font-size: 12px; letter-spacing: .14em; font-weight: 700; }
+  .lede { margin: 0; max-width: 680px; color: var(--grey); font-size: 14px; line-height: 1.7; }
+  .lede b { color: var(--paper); }
+  .step { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .step h2 { margin: 0; font-size: 13px; letter-spacing: .16em; font-weight: 700; color: var(--lime); }
+  #sketch-holder { width: 100%; border: 1px solid var(--line); overflow: hidden; }
+  canvas { display: block; width: 100% !important; height: auto !important; }
+  .keys { font-size: 12px; color: #6B6F78; margin: 0; }
+  .keys kbd { padding: 2px 6px; border: 1px solid #44464C; color: var(--paper); font-family: inherit; }
+  .camera-status { margin: 0; font-size: 12px; color: var(--grey); }
+  .camera-note { margin: 0; font-size: 11px; color: #6B6F78; }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Lab links">
+    <a href="../../../code.html">← Code + Play</a>
+    <a href="../">IAT 806</a>
+    <a href="https://github.com/aysearyavilgenoglu/aysearyavilgenoglu.github.io/tree/main/projects/iat-806/lab-06" target="_blank" rel="noreferrer">&lt;/&gt; source ↗</a>
+  </nav>
+  <h1>NEON BALL GARDEN<em>a ball class from scratch</em></h1>
+  <span class="tag">LAB 06 · BALL CLASS + BODY SEGMENTATION</span>
+  <p class="lede">A small universe of glowing balls, each one an object of a <b>Ball class</b> written from scratch. Nearby balls link into faint constellations. Click a ball, or let your <b>silhouette</b> pass behind them, and they light up orange.</p>
+  <section class="step">
+    <h2>01 · PLAY</h2>
+    <div id="sketch-holder"></div>
+    <p class="keys"><kbd>click</kbd> light a ball · <kbd>camera</kbd> move behind the balls</p>
+    <p class="camera-status" id="camera-status" role="status" aria-live="polite">Preparing the camera…</p>
+    <p class="camera-note">Camera access needs HTTPS or localhost. The webcam image itself stays hidden.</p>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/p5@2.3.3/lib/p5.min.js"></script>
+<script src="https://unpkg.com/ml5@1/dist/ml5.min.js"></script>
+<script src="Ball.js"></script>
+<script src="sketch.js"></script>
+</body>
 </html>
