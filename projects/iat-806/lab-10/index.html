@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 10 — Designing for Change · Arya Vilgenoğlu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:ital,wght@1,500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0B0C10; --paper:#F6F3EC; --lime:#C8DE58; --mag:#F044FA; --blue:#7FA0FF; --grey:#9A9FA8; --line:#2C2E34; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ink); color: var(--paper); font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  main { width: min(100% - 48px, 980px); margin: 0 auto; padding: 32px 0 72px; display: flex; flex-direction: column; gap: 26px; }
+  nav { display: flex; flex-wrap: wrap; gap: 22px; font-size: 12px; }
+  nav a { color: var(--grey); text-decoration: none; }
+  nav a:hover { color: var(--lime); }
+  h1 { margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 62%; font-size: clamp(64px, 11vw, 150px); line-height: .85; color: var(--lime); position: relative; padding-bottom: .26em; }
+  h1 em { position: absolute; left: 24%; bottom: 0; font-family: Fraunces, serif; font-style: italic; font-weight: 500; font-size: .28em; color: var(--mag); white-space: nowrap; }
+  .tag { align-self: flex-start; padding: 6px 10px; border: 1.5px solid var(--mag); color: var(--mag); font-size: 12px; letter-spacing: .14em; font-weight: 700; }
+  .lede { margin: 0; max-width: 680px; color: var(--grey); font-size: 14px; line-height: 1.7; }
+  .step { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .step h2 { margin: 0; font-size: 13px; letter-spacing: .16em; font-weight: 700; color: var(--lime); }
+  #sketch-holder { width: 100%; border: 1px solid var(--line); overflow: hidden; }
+  canvas { display: block; width: 100% !important; height: auto !important; }
+  .ideas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); }
+  .ideas div { padding: 16px; border-right: 1px solid var(--line); font-size: 13px; line-height: 1.65; color: var(--grey); }
+  .ideas div:last-child { border-right: none; }
+  .ideas small { display: block; color: var(--lime); font-size: 11px; letter-spacing: .14em; font-weight: 700; margin-bottom: 6px; }
+  .ideas b { display: block; font-family: Archivo, sans-serif; font-stretch: 62%; font-weight: 900; font-size: 34px; line-height: .95; color: var(--paper); margin-bottom: 8px; }
+  .keys { font-size: 12px; color: #6B6F78; }
+  .keys kbd { padding: 2px 6px; border: 1px solid #44464C; color: var(--paper); font-family: inherit; }
+  @media (max-width: 720px) { .ideas { grid-template-columns: 1fr; } .ideas div { border-right: none; border-bottom: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Lab links">
+    <a href="../../../code.html">← Code + Play</a>
+    <a href="../">IAT 806</a>
+    <a href="https://github.com/aysearyavilgenoglu/aysearyavilgenoglu.github.io/tree/main/projects/iat-806/lab-10" target="_blank" rel="noreferrer">&lt;/&gt; source ↗</a>
+  </nav>
+
+  <h1>LAB 10<em>designing for change</em></h1>
+  <span class="tag">STATES · TARGET · PERSONALITIES</span>
+  <p class="lede">Twenty creatures wander a dark grid. Come close with the red ball and they chase it. Click near them and they turn red and run. Each creature has a personality: brave (lime), timid (blue) or the new orbiter (magenta).</p>
+
+  <section class="step">
+    <h2>01 · PLAY</h2>
+    <div id="sketch-holder"></div>
+    <p class="keys"><kbd>mouse</kbd> red ball · <kbd>click</kbd> scare · <kbd>F</kbd> drop food · <kbd>C</kbd> new personalities for everyone</p>
+  </section>
+
+  <section class="step">
+    <h2>02 · WHAT I ADDED</h2>
+    <div class="ideas">
+      <div><small>IDEA 1 · A STATE</small><b>Sleeping</b>Wandering creatures sometimes fall asleep. They dim, close their eyes and float z's. If the red ball comes very close they wake up startled and run. Otherwise they wake up by themselves after about ten seconds.</div>
+      <div><small>IDEA 2 · ANOTHER TARGET</small><b>Food</b>Press F to drop food at the mouse. Each creature goes for whichever is closer, the food or the mouse, and nibbles until the food is gone. The Creature class did not change. draw() just hands it a different target.</div>
+      <div><small>IDEA 3 · A PERSONALITY</small><b>Orbiter</b>A new class in personalities.js. It never touches the target. It circles around it at 60 px like a small moon. sketch.js did not change for it. <br><br><small>BONUS</small>Each personality has its own size, and C gives every creature a new personality while the sketch runs.</div>
+    </div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/p5@2.3.3/lib/p5.min.js"></script>
+<script src="personalities.js"></script>
+<script src="sketch.js"></script>
+</body>
+</html>
