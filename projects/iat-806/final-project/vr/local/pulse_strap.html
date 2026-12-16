@@ -27,10 +27,12 @@ let ws = null, device = null, rrHist = [];
 
 function openWS() {
   ws = new WebSocket('ws://' + location.host + '/ws?role=strap');
-  ws.onclose = () => setTimeout(openWS, 1500);
+  ws.onclose = () => { ws = null; setTimeout(openWS, 1500); };
   ws.onerror = () => ws.close();
 }
 openWS();
+// keep the link to the server alive while the window is in the background
+setInterval(() => { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'ping' })); }, 5000);
 
 function onHR(e) {
   const v = e.target.value, flags = v.getUint8(0);
