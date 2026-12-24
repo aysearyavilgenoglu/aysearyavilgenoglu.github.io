@@ -62,10 +62,41 @@ a{color:#17181B}a:hover{color:#3552D0}
 <p style="grid-column: 9 / span 4; align-self: start; padding-top: 0.6em; margin: 0; font-size: 18px; line-height: 1.5; color: #5E5D59">Drawings, image-making and visual stories.</p>
 </div>
 </section>
-<section id="illustrations" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 48px) 56px">
-<img src="assets/aav/dogan-collage.jpg" width="2400" height="1703" alt="Doğan Apartmanı, collage" style="width: 100%; height: auto; display: block; border: 1px solid #17181B; box-sizing: border-box">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 12px"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">DOĞAN APARTMANI · 2026</span><a href="dogan-apartmani.html" style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-decoration: none; color: #3552D0">SEE THE COLLECTION →</a></div>
+<style>
+.gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;padding:36px 0 64px}
+.gl-k{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:#17181B;min-width:0}
+.gl-r{display:block;aspect-ratio:4/3;overflow:hidden;border:1px solid #17181B;background:#EFEADF}
+.gl-r img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+a.gl-k:hover img{transform:scale(1.04)}a.gl-k:hover .gl-a{color:#3552D0}
+.gl-b{display:flex;align-items:center;justify-content:center}
+.gl-d{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:#F6F3EC;color:#17181B}
+.gl-d::backdrop{background:#F6F3EC}
+.gl-u{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px clamp(16px,3vw,48px);background:#F6F3EC;border-bottom:1px solid #17181B}
+.gl-u button{font:700 14px Archivo,sans-serif;letter-spacing:.12em;min-height:44px;padding:0 16px;background:#17181B;color:#F6F3EC;border:0;cursor:pointer;white-space:nowrap}
+.gl-i{max-width:1440px;margin:0 auto;padding:28px clamp(16px,3vw,48px) 48px;display:flex;flex-direction:column;gap:24px}
+.gl-i img{width:100%;height:auto;display:block;border:1px solid #17181B}
+.gl-n{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+.gl-n a{font:700 14px Archivo,sans-serif;letter-spacing:.12em;text-decoration:none;color:#3552D0}
+@media (max-width:900px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.gl{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media (prefers-reduced-motion:reduce){.gl-r img{transition:none}}
+</style>
+<section id="illustrations" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 0 clamp(16px, 3vw, 48px)">
+<div class="gl">
+<a class="gl-k" href="#dogan-apartmani" aria-haspopup="dialog"><span class="gl-r"><img src="assets/aav/dogan-collage.jpg" alt="Doğan Apartmanı"></span><span class="gl-a" style="font-family: Fraunces, serif; font-weight: 800; font-size: 28px; line-height: 1.1">Doğan Apartmanı</span><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #5E5D59">COLLAGE · 2026</span></a>
+<div class="gl-k" ><span class="gl-r gl-b"><span style="padding: 8px 14px; background: #17181B; color: #F6F3EC; font-family: Archivo, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.18em">COMING SOON</span></span></div>
+<div class="gl-k" ><span class="gl-r gl-b"><span style="padding: 8px 14px; background: #17181B; color: #F6F3EC; font-family: Archivo, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.18em">COMING SOON</span></span></div>
+</div>
 </section>
+<dialog class="gl-d" id="dogan-apartmani" aria-label="Doğan Apartmanı"><div class="gl-u"><span style="font-family: Fraunces, serif; font-weight: 800; font-size: clamp(22px, 2.4vw, 34px); line-height: 1.1">Doğan Apartmanı</span><button type="button">CLOSE ✕</button></div><div class="gl-i"><img src="assets/aav/dogan-collage.jpg" width="2400" height="1703" loading="lazy" alt="Doğan Apartmanı"><div class="gl-n"><a href="dogan-apartmani.html">SEE THE COLLECTION →</a></div></div></dialog>
+<script>
+(function(){var q=function(){var d=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));return d&&d.matches('dialog.gl-d')?d:null};
+function kapat(){document.querySelectorAll('dialog.gl-d[open]').forEach(function(d){d.close()})}
+function bak(){var d=q();kapat();document.documentElement.style.overflow=d?'hidden':'';if(d){d.showModal();d.scrollTop=0}}
+function cik(){history.replaceState(null,'',location.pathname+location.search);bak()}
+document.querySelectorAll('dialog.gl-d').forEach(function(d){d.addEventListener('cancel',function(e){e.preventDefault();cik()});d.querySelector('button').addEventListener('click',cik)});
+addEventListener('hashchange',bak);bak()})();
+</script>
 <footer style="width: 100%; box-sizing: border-box; background: #3552D0; color: #FFFFFF; padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px); padding-top: 48px; padding-bottom: 32px">
 <div style="max-width: calc(1440px - 2 * clamp(16px, 3vw, 48px)); margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
 <form style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 20px; align-items: end; border-bottom: 1px solid rgba(255,255,255,0.5); padding-bottom: 32px">
